@@ -5,9 +5,9 @@ exl-id: 7e486d2c-e078-464d-90b1-14e2cfb4d20a
 product_v2:
   - id: f002a92a-b99f-47a4-90c8-65e0e415bc7a
     internal-label: Pass
-source-git-commit: 9cd75fbc66d5395a899c272d94774cbaf7ea3d07
+source-git-commit: 6fdd77e300d01269357d7917702f31aef35d6751
 workflow-type: tm+mt
-source-wordcount: '697'
+source-wordcount: '726'
 ht-degree: 0%
 ---
 # Medien-Token {#media-tokens}
@@ -16,49 +16,55 @@ ht-degree: 0%
 >
 > Der Inhalt dieser Seite dient nur zu Informationszwecken. Die Verwendung dieser API erfordert eine aktuelle Lizenz von Adobe. Eine unbefugte Nutzung ist nicht zulässig.
 
-Das Medien-Token ist ein Token, das von der Adobe Pass-Authentifizierung [REST API V2](/help/authentication/integration-guide-programmers/rest-apis/rest-api-v2/rest-api-v2-overview.md) als Ergebnis einer Autorisierungsentscheidung generiert wird, die darauf abzielt, Anzeigezugriff auf geschützte Inhalte (Ressourcen) zu gewähren.
+Das Medien-Token ist ein Token, das von der Adobe Pass-Authentifizierung [REST API V2](/help/authentication/integration-guide-programmers/rest-apis/rest-api-v2/rest-api-v2-overview.md) nach einer Autorisierungsentscheidung generiert wird, die darauf abzielt, Anzeigezugriff auf geschützte Inhalte (Ressourcen) zu gewähren.
 
 Das Medien-Token ist für einen begrenzten und kurzen Zeitraum (standardmäßig 7 Minuten) gültig, der zum Zeitpunkt der Ausgabe angegeben ist. Dadurch wird der Zeitraum angegeben, bevor es von der Client-Anwendung überprüft und verwendet werden muss. Das Medien-Token ist auf die einmalige Verwendung beschränkt und darf nie zwischengespeichert werden.
 
 Das Medien-Token besteht aus einer signierten Zeichenfolge, die auf der als Klartext gesendeten Public Key Infrastructure (PKI) basiert. Mit dem PKI-basierten Schutz wird das Token mit einem asymmetrischen Schlüssel signiert, der von einer Zertifizierungsstelle (Certification Authority, CA) an Adobe ausgegeben wird.
 
-Das Medien-Token wird an den Programmierer übergeben, der es dann mithilfe des Media Token Verifier validieren kann, bevor der Video-Stream gestartet wird, um die Zugriffssicherheit für diese Ressource sicherzustellen.
+Das Medien-Token wird an den Programmierer übergeben, der es mithilfe des Media Token Verifier validiert, bevor der Video-Stream gestartet wird, um die Zugriffssicherheit für diese Ressource sicherzustellen.
 
-Der Media Token Verifier ist eine von der Adobe Pass-Authentifizierung verteilte Bibliothek, die für die Überprüfung der Authentizität eines Medien-Tokens zuständig ist.
+Der Media Token Verifier ist eine von der Adobe Pass-Authentifizierung verteilte Bibliothek, die die Authentizität eines Medien-Tokens überprüft.
 
 ## Medien-Token-Verifizierer {#media-token-verifier}
 
-Bei der Adobe Pass-Authentifizierung wird empfohlen, dass Programmierer das Medien-Token an ihren eigenen Backend-Service senden, der die Media Token Verifier-Bibliothek integriert, um einen sicheren Zugriff sicherzustellen, bevor der Video-Stream gestartet wird. Die Time-to-Live (TTL) des Medien-Tokens wurde entwickelt, um potenzielle Probleme mit der Uhrensynchronisierung zwischen dem Token-generierenden Server und dem validierenden Server zu berücksichtigen.
+Um den sicheren Zugriff vor dem Initiieren des Video-Streams sicherzustellen, empfiehlt die Adobe Pass-Authentifizierung, dass Programmierer das Medien-Token an ihren eigenen Backend-Service senden, der die Media Token Verifier-Bibliothek integriert. Die Time-to-Live (TTL) des Medien-Tokens wurde entwickelt, um potenzielle Probleme mit der Uhrensynchronisierung zwischen dem Token-generierenden Server und dem validierenden Server zu berücksichtigen.
 
 Die Adobe Pass-Authentifizierung rät dringend davon ab, das Medien-Token zu analysieren und seine Daten direkt zu extrahieren, da das Token-Format nicht garantiert ist und sich in Zukunft ändern kann. Die Media Token Verifier-Bibliothek sollte das einzige Tool sein, das zum Analysieren des Token-Inhalts verwendet wird.
 
-Die Media Token Verifier-Bibliothek kann über den folgenden Link heruntergeladen werden:
+Laden Sie die Media Token Verifier-Bibliothek über den folgenden Link herunter:
 
 * https://tve.zendesk.com/hc/en-us/articles/204963159-Media-Token-Verifier-library
 
-Die Media Token Verifier-Bibliothek erfordert JDK Version 1.5 oder höher und unterstützt die Verwendung eines bevorzugten JCE-Anbieters (Java Cryptography Extension) für den Signaturalgorithmus (`SHA256WithRSA`).
+Die Media Token Verifier-Bibliothek erfordert Java-Version 8 oder höher und unterstützt die Verwendung eines bevorzugten JCE-Anbieters (Java Cryptography Extension) für den Signaturalgorithmus (`SHA256WithRSA`).
 
-Die Media Token Verifier-Bibliothek, die durch das `mediatoken-verifier-VERSION.jar` Java-Archiv dargestellt wird, umfasst:
+Die Verteilung von Media Token Verifier umfasst:
 
 * Öffentlicher Adobe-Schlüssel.
 * Token Verification API (`ITokenVerifier.java`).
 * Referenzimplementierung (`com.adobe.entitlement.test.EntitlementVerifierTest.java`).
-* Abhängigkeiten und Zertifikatschlüsselspeicher.
+* Zertifikatschlüsselspeicher (`media_token_keystore.jks`).
+* Laufzeitabhängigkeiten in `mediatoken-verifier-VERSION-application-with-dependencies.jar`. Die dünne `mediatoken-verifier-VERSION.jar` erfordert diese Abhängigkeiten separat.
 
 >[!IMPORTANT]
 > 
 > Das Standardkennwort für den enthaltenen Zertifikatschlüsselspeicher lautet `123456`.
 
+>[!IMPORTANT]
+>
+> Die von der REST-API V1 und V2 zurückgegebene `serializedToken` ist Base64-kodiert. Decodieren Sie sie als UTF-8, bevor Sie sie an `getInstance(...)` übergeben. Andernfalls gibt die Überprüfung `INVALID_SIGNATURE` zurück. Im folgenden Beispiel wird der kodierte Wert akzeptiert und diese Dekodierung wird durchgeführt.
+
 ### Methoden {#methods}
 
-Die `ITokenVerifier`-Klasse definiert die folgenden Methoden:
+Die `ITokenVerifier`-Schnittstelle definiert die folgenden Methoden:
 
 * Die `isValid()` Methode, die zum Überprüfen des Medien-Tokens verwendet wird. Sie akzeptiert ein einziges Argument, die [Ressourcenkennung](/help/authentication/integration-guide-programmers/features-standard/entitlements/decisions.md#resource-identifier). Wenn die angegebene Ressourcenkennung `null` ist, validiert die Methode nur die Authentizität und den Gültigkeitszeitraum des Medien-Tokens.
 
   Die `isValid()`-Methode gibt einen der folgenden Statuswerte zurück:
 
-  | VALID_TOKEN | Token-Validierungen erfolgreich |
+  | Status | Bedeutung |
   |----------------------|-------------------------------------------|
+  | VALID_TOKEN | Token-Validierungen erfolgreich |
   | INVALID_TOKEN_FORMAT | Tokenformat ungültig |
   | INVALID_SIGNATURE | Token-Authentifizierung konnte nicht validiert werden |
   | TOKEN_EXPIRED | Token-TTL ist ungültig |
@@ -69,7 +75,7 @@ Die `ITokenVerifier`-Klasse definiert die folgenden Methoden:
 
 * Die `getTimeIssued()` Methode, die zum Abrufen des Zeitpunkts verwendet wird, zu dem das Medien-Token ausgegeben wurde.
 
-* Die zum Abrufen der TTL des Medien-Tokens verwendete `getTimeToLive()`-Methode.
+* Die `getTimeToLive()` Methode zum Abrufen der TTL des Medien-Tokens in Millisekunden.
 
 * Die `getUserSessionGUID()` Methode zum Abrufen einer anonymisierten GUID, die von der MVPD festgelegt wird.
 
@@ -79,7 +85,7 @@ Die `ITokenVerifier`-Klasse definiert die folgenden Methoden:
 
 ### Beispiel {#sample}
 
-Das Archiv „Media Token Verifier“ enthält eine Referenzimplementierung (`com.adobe.entitlement.test.EntitlementVerifierTest.java`) und ein Beispiel für den Aufruf der API mit der Testklasse. Dieses Beispiel (`com.adobe.entitlement.text.EntitlementVerifierTest.java`) veranschaulicht die Integration der Media Token Verifier-Bibliothek in einen Media-Server.
+Das Archiv „Media Token Verifier“ enthält eine Referenzimplementierung (`com.adobe.entitlement.test.EntitlementVerifierTest.java`) und ein Beispiel für den Aufruf der API mit der Testklasse. Dieses Beispiel (`com.adobe.entitlement.test.EntitlementVerifierTest.java`) veranschaulicht die Integration der Media Token Verifier-Bibliothek in einen Media-Server.
 
 ```JAVA
 package com.adobe.entitlement.test;
@@ -88,8 +94,10 @@ import com.adobe.entitlement.verifier.CryptoDataHolder;
 import com.adobe.entitlement.verifier.ITokenVerifier;
 import com.adobe.entitlement.verifier.ITokenVerifierFactory;
 import com.adobe.entitlement.verifier.SimpleTokenPKISignatureVerifierFactory;
-import com.adobe.tve.crypto.SignatureVerificationCredential; 
+import com.adobe.entitlement.verifier.SignatureVerificationCredential;
 import java.io.InputStream; 
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 
 public class EntitlementVerifierTest { 
     String mRequestorID = null;
@@ -113,11 +121,11 @@ public class EntitlementVerifierTest {
             System.out.println("One or more arguments is null");
             return;
         } 
+        tokenToVerify = new String(Base64.getDecoder().decode(tokenToVerify),
+                StandardCharsets.UTF_8);
         System.out.println("RequestorID: " + requestorID);
-        System.out.println("token: " + tokenToVerify);
         System.out.println("cert: " + pathToCertificate);
         System.out.println("keystoretype: " + keystoreType);
-        System.out.println("keystore passwd: " + keystorePasswd);
         String resourceID = null;
         if (args.length > 2) {
             resourceID = args[2];
@@ -171,10 +179,9 @@ public class EntitlementVerifierTest {
                                                                                    String keystorePasswd) {
         SignatureVerificationCredential cred = null; 
         if (keystoreFile != null){
-            try {
+            try (InputStream certInputStream =
+                    EntitlementVerifierTest.class.getClassLoader().getResourceAsStream(keystoreFile)) {
                 // load the keystore file 
-                ClassLoader loader = EntitlementVerifierTest.class.getClassLoader();
-                InputStream certInputStream =  loader.getResourceAsStream(keystoreFile);
                 if (certInputStream != null) {
                     cred = new SignatureVerificationCredential(certInputStream, keystorePasswd, keystoreType);          
                 }
@@ -183,8 +190,8 @@ public class EntitlementVerifierTest {
                 System.out.println("Error creating short token server credentials: " + e.getMessage());
             }
         }
-        if (cred == null) {
-            System.out.println("Error creating short token server credentials");
+        if (cred == null || !cred.isValid()) {
+            throw new IllegalStateException("Error creating short token server credentials");
         } 
         return cred;
     } 
