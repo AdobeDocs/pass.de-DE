@@ -18,7 +18,7 @@ ht-degree: 0%
 
 >[!IMPORTANT]
 >
-> Achten Sie darauf, über die neuesten Ankündigungen zu Produkten der Adobe Pass-Authentifizierung und Stilllegungszeitpläne auf der Seite [Produktankündigungen](/help/authentication/product-announcements.md) auf dem Laufenden zu bleiben.
+> Achten Sie darauf, über die neuesten Ankündigungen zu Produkten der Adobe Pass-Authentifizierung und Stilllegungszeitpläne auf dem Laufenden zu bleiben, die auf der Seite [Produktankündigungen](/help/authentication/product-announcements.md) zusammengefasst sind.
 
 ## API-Referenz {#api-reference}
 
@@ -37,7 +37,7 @@ Diese Funktionen initiieren Anfragen zur Interaktion mit einer MVPD. Alle Aufruf
 
 ## setRequestor (inRequestorID, endpoints, options){#setrequestor(inRequestorID,endpoints,options)}
 
-**Beschreibung:** Identifiziert die Site, von der die Anfragen stammen.  Sie müssen diesen Aufruf vor allen anderen API-Aufrufen in einer Kommunikationssitzung ausführen.
+**Beschreibung:** Gibt die Website an, von der die Anfragen stammen.  Sie müssen diesen Aufruf vor allen anderen API-Aufrufen in einer Kommunikationssitzung ausführen.
 
 **Parameter:**
 
@@ -52,7 +52,7 @@ Diese Funktionen initiieren Anfragen zur Interaktion mit einer MVPD. Alle Aufruf
 
 - *options* - Ein JSON-Objekt, das den Wert der Anwendungs-ID, den Wert der Besucher-ID, die Einstellungen ohne Aktualisierung (Anmeldung im Hintergrund) und die Einstellungen für MVPD (iFrame) enthält. Alle Werte sind optional.
   1. Wenn angegeben, wird die Besucher-ID von Experience Cloud für alle von der Bibliothek ausgeführten Netzwerkaufrufe gemeldet. Der Wert kann später für erweiterte Analyseberichte verwendet werden.
-  2. Wenn die eindeutige Kennung der Anwendung -`applicationId` angegeben ist, wird der Wert allen nachfolgenden Aufrufen hinzugefügt, die von der Anwendung als Teil der HTTP-Kopfzeile „X-Device-Info“ durchgeführt werden. Dieser Wert kann später mithilfe der richtigen Abfrage aus [ESM](/help/authentication/integration-guide-programmers/features-premium/esm/entitlement-service-monitoring-overview.md)-Berichten abgerufen werden.
+  2. Wenn die eindeutige Kennung der Anwendung angegeben ist -`applicationId` -, wird der Wert allen nachfolgenden Aufrufen hinzugefügt, die von der Anwendung als Teil der HTTP-Kopfzeile „X-Device-Info“ durchgeführt werden. Dieser Wert kann später mithilfe der richtigen Abfrage aus [ESM](/help/authentication/integration-guide-programmers/features-premium/esm/entitlement-service-monitoring-overview.md)-Berichten abgerufen werden.
 
   **Hinweis:** Bei allen JSON-Schlüsseln wird zwischen Groß- und Kleinschreibung unterschieden.
 
@@ -65,7 +65,7 @@ Diese Funktionen initiieren Anfragen zur Interaktion mit einer MVPD. Alle Aufruf
   })
 ```
 
-- Der Programmierer kann die in der Adobe Pass-Authentifizierung konfigurierten MVPD-Einstellungen überschreiben, indem er angibt, ob ein iFrame für die Anmeldung erforderlich ist oder nicht (*iFrameRequired*-Schlüssel) und die iFrame-Dimensionen (*iFrameWidth*- und *iFrameHeight*-Schlüssel). Das JSON-Objekt verfügt über die folgende Vorlage:
+- Der Programmierer kann die in der Adobe Pass-Authentifizierung konfigurierten MVPD-Einstellungen überschreiben, indem er angibt, ob ein iFrame für die Anmeldung erforderlich ist oder nicht (*iFrameRequired*-Schlüssel), und die iFrame-Dimensionen (*iFrameWidth* und *iFrameHeight*-Schlüssel) angibt. Das JSON-Objekt verfügt über die folgende Vorlage:
 
 ```JSON
     {  
@@ -89,14 +89,14 @@ Diese Funktionen initiieren Anfragen zur Interaktion mit einer MVPD. Alle Aufruf
 ```
 
 
-Alle Schlüssel der obersten Ebene in der obigen Vorlage sind optional und haben Standardwerte (*backgroundLogin*, *backgroundLogut* sind standardmäßig false und mvpdConfig ist null - was bedeutet, dass keine MVPD-Einstellungen überschrieben werden).
+Alle Schlüssel der obersten Ebene in der obigen Vorlage sind optional und haben Standardwerte (*backgroundLogin*, *backgroundLogut* sind standardmäßig „false“ und mvpdConfig ist „null“ - was bedeutet, dass keine MVPD-Einstellungen überschrieben werden).
 
 
-- **Hinweis**: Die Angabe ungültiger Werte/Typen für die oben genannten Parameter führt zu undefiniertem Verhalten.
+- **Hinweis**: Die Angabe ungültiger Werte/Typen für die obigen Parameter führt zu undefiniertem Verhalten.
 
 
 
-Im Folgenden finden Sie eine Beispielkonfiguration für das folgende Szenario: Aktivieren von „refresh-less“ für Anmelden und Abmelden, Ändern von MVPD1 in eine vollständige Seitenumleitungsanmeldung (nicht iFrame) und MVPD2 in eine iFrame-Anmeldung mit Breite=500 und Höhe=300:
+Im Folgenden finden Sie eine Beispielkonfiguration für das folgende Szenario: Aktivieren von „refresh-less“ für Anmelden und Abmelden, Ändern von MVPD1 in eine vollständige Seitenumleitungsanmeldung (nicht iFrame) und MVPD2-zu-iFrame-Anmeldung mit width=500 und height=300:
 
 ```JSON
     {  
@@ -135,7 +135,7 @@ Verwendet das zwischengespeicherte Authentifizierungstoken für den aktuellen Ku
 - `redirect_url` - Geben Sie optional eine Umleitungs-URL an, damit der Autorisierungsprozess von MVPD den Benutzer zu dieser Seite zurückgibt und nicht zu der Seite, von der die Autorisierung initiiert wurde.
 
 
-**Callbacks ausgelöst:** [setToken()](#settokeninrequestedresourceid-intoken-settokeninrequestedresourceidintoken) bei Erfolg, [tokenRequestFailed](#tokenrequestfailedinrequestedresourceid-inrequesterrorcode-inrequestdetailederrormessage-tokenrequestfailedinrequestedresourceidinrequesterrorcodeinrequestdetailederrormessage) bei Fehler
+**Ausgelöste Callbacks:** [setToken()](#settokeninrequestedresourceid-intoken-settokeninrequestedresourceidintoken) bei Erfolg, [tokenRequestFailed](#tokenrequestfailedinrequestedresourceid-inrequesterrorcode-inrequestdetailederrormessage-tokenrequestfailedinrequestedresourceidinrequesterrorcodeinrequestdetailederrormessage) bei Fehler
 
 >[!CAUTION]
 >
@@ -151,7 +151,7 @@ Verwendet das zwischengespeicherte Authentifizierungstoken für den aktuellen Ku
 
 **Beschreibung:** Fordert die Authentifizierung für den aktuellen Kunden an. Wird normalerweise als Reaktion auf einen Klick auf eine Anmeldeschaltfläche aufgerufen. Sucht nach einem zwischengespeicherten Authentifizierungstoken für den aktuellen Kunden. Wenn kein solches Token gefunden wird, initiiert den Authentifizierungsprozess. Dadurch wird das standardmäßige oder benutzerdefinierte Dialogfeld zur Anbieterauswahl aufgerufen und der ausgewählte Anbieter verwendet, um zur Anmeldeschnittstelle von MVPD weiterzuleiten.
 
-Bei Erfolg erstellt und speichert ein Authentifizierungstoken für den Benutzer. Wenn die Authentifizierung fehlschlägt, gibt der Anbieter eine entsprechende Fehlermeldung an Ihren [setAuthenticationStatus()](#setauthenticationstatusisauthenticated-errorcode)Callback zurück.
+Bei Erfolg erstellt und speichert ein Authentifizierungstoken für den Benutzer. Wenn die Authentifizierung fehlschlägt, gibt der Anbieter eine entsprechende Fehlermeldung an Ihren [setAuthenticationStatus()](#setauthenticationstatusisauthenticated-errorcode)-Callback zurück.
 
 **Parameter:**
 
@@ -183,7 +183,7 @@ Bei Erfolg erstellt und speichert ein Authentifizierungstoken für den Benutzer.
 
 >[!TIP]
 >
-> **Mit Funktionen zum Überprüfen des** müssen Sie den Status der Authentifizierung oder Autorisierung nicht überprüfen, bevor Sie eine Autorisierung anfordern. Sie können diese Funktionen beispielsweise aufrufen, um Ihre eigene Statusanzeige zu aktualisieren. Verwenden Sie sie nicht, wenn Sie Benutzerinteraktionen benötigen.
+> **Verwendung von Check-Status-Funktionen** Es ist nicht erforderlich, den Status der Authentifizierung oder Autorisierung zu überprüfen, bevor eine Autorisierung angefordert wird. Sie können diese Funktionen beispielsweise aufrufen, um Ihre eigene Statusanzeige zu aktualisieren. Verwenden Sie sie nicht, wenn Sie Benutzerinteraktionen benötigen.
 
 **Parameter:**
 
@@ -202,7 +202,7 @@ Ressourcen.
 
 **Parameter:**
 
-- *resources*: Der Ressourcenparameter ist ein Array von Ressourcen, für die die Autorisierung überprüft werden soll. Jedes Element in der Liste sollte eine Zeichenfolge sein, die die Ressourcen-ID darstellt. Die Ressourcen-ID unterliegt denselben Einschränkungen wie die Ressourcen-ID im `getAuthorization()`-Aufruf, d. h. sie ist ein vereinbarter Wert, der zwischen dem Programmierer und dem MVPD festgelegt wurde, oder ein RSS-Medienfragment.
+- *Ressourcen*: Der Parameter „resources“ ist ein Array von Ressourcen, für die die Autorisierung überprüft werden muss. Jedes Element in der Liste sollte eine Zeichenfolge sein, die die Ressourcen-ID darstellt. Die Ressourcen-ID unterliegt denselben Einschränkungen wie die Ressourcen-ID im Aufruf `getAuthorization()`, d. h. es handelt sich um einen vereinbarten Wert, der zwischen dem Programmierer und dem MVPD festgelegt wurde, oder um ein RSS-Medienfragment.
 
 </br>
 
@@ -213,15 +213,15 @@ Diese API-Variante ist ab Version 4.0 von JS SDK verfügbar
 
 **Parameter:**
 
-- *resources*: Der Ressourcenparameter ist ein Array von Ressourcen, für die die Autorisierung überprüft werden soll. Jedes Element in der Liste sollte eine Zeichenfolge sein, die die Ressourcen-ID darstellt. Die Ressourcen-ID unterliegt denselben Einschränkungen wie die Ressourcen-ID im `getAuthorization()`-Aufruf, d. h. sie ist ein vereinbarter Wert, der zwischen dem Programmierer und dem MVPD festgelegt wurde, oder ein RSS-Medienfragment.
+- *Ressourcen*: Der Parameter „resources“ ist ein Array von Ressourcen, für die die Autorisierung überprüft werden muss. Jedes Element in der Liste sollte eine Zeichenfolge sein, die die Ressourcen-ID darstellt. Die Ressourcen-ID unterliegt denselben Einschränkungen wie die Ressourcen-ID im Aufruf `getAuthorization()`, d. h. es handelt sich um einen vereinbarten Wert, der zwischen dem Programmierer und dem MVPD festgelegt wurde, oder um ein RSS-Medienfragment.
 
-- *cache*: Ob der interne Cache bei der Suche nach vorab autorisierten Ressourcen verwendet werden soll. Dies ist ein optionaler Parameter, der standardmäßig auf **true** festgelegt ist. Wenn „true“, ist das Verhalten mit dem der obigen API identisch, was bedeutet, dass nachfolgende Aufrufe dieser Funktion einen internen Cache verwenden, um vorautorisierte Ressourcen aufzulösen. Wenn Sie **false** für diesen Parameter übergeben, wird der interne Cache deaktiviert, was zu einem Server-Aufruf jedes Mal führt, wenn die API **checkPreauthorizedResources** aufgerufen wird.
+- *Cache*: Legt fest, ob der interne Cache bei der Suche nach vorab autorisierten Ressourcen verwendet werden soll. Dies ist ein optionaler Parameter, der standardmäßig auf **true** gesetzt ist. Wenn „true“, ist das Verhalten mit dem der obigen API identisch, was bedeutet, dass nachfolgende Aufrufe dieser Funktion einen internen Cache verwenden, um vorautorisierte Ressourcen aufzulösen. Wenn Sie **false** für diesen Parameter übergeben, wird der interne Cache deaktiviert, was zu einem Server-Aufruf führt, wenn die API **checkPreauthorizedResources** aufgerufen wird.
 
 **Ausgelöste Callbacks:** [preauthorizedResources()](#preauthorizedresourcesauthorizedresources-preauthorizedresourcesauthorizedresources)
 
 </br>
 
-[Nach oben](#top)
+[Zurück zum Anfang](#top)
 </br>
 
 ## getMetadata(Key) {#getMetadata}
@@ -231,20 +231,20 @@ Diese API-Variante ist ab Version 4.0 von JS SDK verfügbar
 Es gibt zwei Arten von Metadaten:
 
 - **Statisch** (Authentifizierungstoken-TTL, Autorisierungstoken-TTL und Geräte-ID)
-- **Benutzermetadaten** (Dazu gehören benutzerspezifische Informationen, die während der Authentifizierung und/oder des Autorisierungsflusses von der MVPD an das Gerät der Benutzenden übergeben werden)
+- **Benutzermetadaten** (Dazu gehören benutzerspezifische Informationen, die während der Authentifizierungs- und/oder Autorisierungsflüsse von der MVPD an das Gerät der Benutzerin bzw. des Benutzers übergeben werden)
 
 **Weitere Informationen:** [Benutzermetadaten](#UserMetadata)
 
 **Parameter:**
 
-- *key*: Eine ID, die die angeforderten Metadaten angibt:
+- *Schlüssel*: Eine ID, die die angeforderten Metadaten angibt:
   - Wenn der Schlüssel `"TTL_AUTHN",` ist, wird die Abfrage durchgeführt, um die Ablaufzeit des Authentifizierungstokens abzurufen.
 
-  - Wenn key `"TTL_AUTHZ"` und params ein Array ist, das die Ressourcen-ID als Zeichenfolge enthält, wird die Abfrage durchgeführt, um die Ablaufzeit des Autorisierungs-Tokens abzurufen, das mit der angegebenen Ressource verknüpft ist.
+  - Wenn der Schlüssel `"TTL_AUTHZ"` ist und params ein Array ist, das die Ressourcen-ID als Zeichenfolge enthält, wird die Abfrage durchgeführt, um die Ablaufzeit des Autorisierungs-Tokens abzurufen, das mit der angegebenen Ressource verknüpft ist.
 
   - Wenn der Schlüssel `"DEVICEID"` ist, wird die Abfrage durchgeführt, um die aktuelle Geräte-ID abzurufen. Beachten Sie, dass diese Funktion standardmäßig deaktiviert ist und Programmierer sich an Adobe wenden sollten, um Informationen zu Aktivierung und Gebühren zu erhalten.
 
-  - Wenn der Schlüssel aus der folgenden Liste von Benutzer-Metadatentypen stammt, wird ein JSON-Objekt, das die entsprechenden Benutzer-Metadaten enthält, an die [`setMetadataStatus()`](#setmetadatastatuskey-encrypted-data-setmetadatastatuskeyencrypteddata)-Rückruffunktion gesendet:
+  - Wenn der Schlüssel aus der folgenden Liste der Benutzer-Metadatentypen stammt, wird ein JSON-Objekt, das die entsprechenden Benutzer-Metadaten enthält, an die Rückruffunktion [`setMetadataStatus()`](#setmetadatastatuskey-encrypted-data-setmetadatastatuskeyencrypteddata) gesendet:
 
   - `"zip"` - Postleitzahl
 
@@ -262,7 +262,7 @@ Es gibt zwei Arten von Metadaten:
 
   - `"encryptedZip"` - Verschlüsselte Postleitzahl
 
-  - `"typeID"` - Markierung, die angibt, ob das Benutzerkonto ein primäres/sekundäres Konto ist.
+  - `"typeID"` - Flag, das angibt, ob das Benutzerkonto ein primäres/sekundäres Konto ist.
 
   - `"primaryOID"` - Haushaltskennung
 
@@ -272,7 +272,7 @@ Es gibt zwei Arten von Metadaten:
 
   - `"acctParentID"` - ID des übergeordneten Kontos
 
-  **Hinweis**: Welche Benutzermetadaten einem Programmierer tatsächlich zur Verfügung stehen, hängt davon ab, was MVPD zur Verfügung stellt.  Siehe [Benutzermetadaten](#UserMetadata) für die aktuelle Liste der verfügbaren Benutzermetadaten.
+  **Hinweis**: Welche Benutzermetadaten tatsächlich einem Programmierer zur Verfügung stehen, hängt davon ab, was MVPD zur Verfügung stellt.  Siehe [Benutzermetadaten](#UserMetadata) für die aktuelle Liste der verfügbaren Benutzermetadaten.
 
 
 Beispiel:
@@ -307,10 +307,10 @@ Beispiel:
 
 ## setSelectedProvider(providerId) {#setSelectedProvider}
 
-**Beschreibung:** Rufen Sie diese Funktion auf, wenn Benutzende eine MVPD aus Ihrer Anbieterauswahl-Benutzeroberfläche ausgewählt haben, um die Anbieterauswahl an den Access Enabler zu senden, oder rufen Sie diese Funktion mit einem Null-Parameter auf, falls Benutzende Ihre Anbieterauswahl-Benutzeroberfläche verworfen haben, ohne einen Anbieter auszuwählen.
+**Beschreibung:** Rufen Sie diese Funktion auf, wenn der Benutzer eine MVPD in der Benutzeroberfläche für die Anbieterauswahl ausgewählt hat, um die Anbieterauswahl an den Access Enabler zu senden, oder rufen Sie diese Funktion mit einem Null-Parameter auf, falls der Benutzer Ihre Benutzeroberfläche für die Anbieterauswahl verworfen hat, ohne einen Anbieter auszuwählen.
 
 **Callbacks
-trigger:**[&#x200B; setAuthenticationStatus()](#setauthenticationstatusisauthenticated-errorcode), [sendTrackingData()](#sendtrackingdatatrackingeventtype-trackingdata-sendtrackingdatatrackingeventtypetrackingdata)
+ausgelöst:**[ setAuthenticationStatus()](#setauthenticationstatusisauthenticated-errorcode), [sendTrackingData()](#sendtrackingdatatrackingeventtype-trackingdata-sendtrackingdatatrackingeventtypetrackingdata)
 
 </br>
 
@@ -322,10 +322,10 @@ trigger:**[&#x200B; setAuthenticationStatus()](#setauthenticationstatusisauthent
 
 **Beschreibung:** Ruft die Ergebnisse der Kundenauswahl im Dialogfeld für die Anbieterauswahl ab. Dies kann jederzeit nach der ersten Authentifizierungsprüfung verwendet werden.
 
-Diese Funktion ist asynchron und gibt ihr Ergebnis an Ihre `selectedProvider()` Callback-Funktion zurück.
+Diese Funktion ist asynchron und gibt ihr Ergebnis an Ihre Rückruffunktion `selectedProvider()` zurück.
 
 - **MVPD** Die aktuell ausgewählte MVPD oder null, wenn keine MVPD ausgewählt wurde.
-- **AE_**: Das Ergebnis der Authentifizierung für den aktuellen Kunden, entweder „Neuer Benutzer“, „Benutzer nicht authentifiziert“ oder „Benutzer authentifiziert“
+- **AE_State** Das Ergebnis der Authentifizierung für den aktuellen Kunden ist „Neuer Benutzer“, „Benutzer nicht authentifiziert“ oder „Benutzer authentifiziert“
 
 **Ausgelöste Callbacks:** [selectedProvider()](#getselectedprovider-getselectedprovider)
 
@@ -366,10 +366,10 @@ Sie müssen diese Callbacks implementieren, um die Antworten auf Ihre asynchrone
 
 ## entityLoaded() {#entitlementLoaded}
 
-**Beschreibung:** Wird ausgelöst, wenn die Initialisierung des Access Enabler abgeschlossen ist und er für den Empfang von Anfragen bereit ist. Implementieren Sie diesen Callback, um zu erfahren, wann Sie die Kommunikation mit der Access Enabler-API starten können.
+**Beschreibung:** Wird ausgelöst, wenn die Initialisierung von Access Enabler abgeschlossen ist und Anforderungen empfangen werden können. Implementieren Sie diesen Callback, um zu erfahren, wann Sie die Kommunikation mit der Access Enabler-API starten können.
 </br>
 
-[Nach oben](#top)
+[Zurück zum Anfang](#top)
 
 </br>
 
@@ -386,17 +386,17 @@ Sie müssen diese Callbacks implementieren, um die Antworten auf Ihre asynchrone
 
 </br>
 
-[Nach oben](#top)
+[Zurück zum Anfang](#top)
 
 </br>
 
 ## displayProviderDialog(providers) {#displayproviderdialog(providers)}
 
-**Beschreibung:** Implementieren Sie diesen Callback, um Ihre eigene benutzerdefinierte Benutzeroberfläche für die Anbieterauswahl aufzurufen. Ihr Dialogfeld sollte den Anzeigenamen (und das optionale Logo) verwenden, um die Auswahl des Kunden bereitzustellen. Wenn der Kunde eine Entscheidung getroffen und das Dialogfeld verworfen hat, senden Sie die zugehörige ID für den ausgewählten Provider im Aufruf an *setSelectedProvider()*.
+**Beschreibung:** Implementieren Sie diesen Callback, um Ihre eigene benutzerdefinierte Benutzeroberfläche für die Anbieterauswahl aufzurufen. Ihr Dialogfeld sollte den Anzeigenamen (und das optionale Logo) verwenden, um die Auswahl des Kunden bereitzustellen. Wenn der Kunde eine Entscheidung getroffen und das Dialogfeld verworfen hat, senden Sie die zugehörige ID für den ausgewählten Anbieter im Aufruf an *setSelectedProvider()*.
 
 **Parameter:**
 
-- *providers* - Ein Array von Objekten, die die angeforderten MVPDs darstellen:
+- *provider* - Ein Array von Objekten, die die angeforderten MVPDs darstellen:
 
 ```JSON
     var mvpd = {
@@ -406,9 +406,9 @@ Sie müssen diese Callbacks implementieren, um die Antworten auf Ihre asynchrone
     }
 ```
 
-**Ausgelöst von:** [getAuthentication()](#getauthenticationredirecturl-getauthenticationredirecturl), [getAuthorization()](#getauthorizationinresourceid-redirecturl-getauthorizationinresourceidredirecturl)
+**Ausgelöst durch:** [getAuthentication()](#getauthenticationredirecturl-getauthenticationredirecturl), [getAuthorization()](#getauthorizationinresourceid-redirecturl-getauthorizationinresourceidredirecturl)
 
-</br>[Zurück zum Anfang](#top)
+</br>[Nach oben](#top)
 
 </br>
 
@@ -416,32 +416,32 @@ Sie müssen diese Callbacks implementieren, um die Antworten auf Ihre asynchrone
 
 **Beschreibung:** Implementieren Sie diesen Callback, wenn der Benutzer einen MVPD ausgewählt hat, für den ein iFrame erforderlich ist, in dem die Benutzeroberfläche für die Authentifizierungs-Anmeldeseite angezeigt werden soll.
 
-**Ausgelöst durch:**&#x200B;[&#x200B; setSelectedProvider()](#setselectedproviderproviderid-setselectedprovider)
+**Ausgelöst von:**[ setSelectedProvider()](#setselectedproviderproviderid-setselectedprovider)
 
-</br> [Zurück zum Anfang](#top)
+</br> [Nach oben](#top)
 
 </br>
 
 ## setAuthenticationStatus(isAuthenticated, errorCode) {#set-authn-status-isauthn-error}
 
-**Beschreibung:** Implementieren Sie diesen Callback, um den Authentifizierungsstatus (1=authentifiziert oder 0=nicht authentifiziert) und eine beschreibende Fehlermeldung zu erhalten, wenn ein Fehler beim Versuch aufgetreten ist, den Authentifizierungsstatus zu ermitteln (leere Zeichenfolge bei erfolgreichem Abschluss der Prüfung).
+**Beschreibung:** Implementieren Sie diesen Callback, um den Authentifizierungsstatus (1=authentifiziert oder 0=nicht authentifiziert) und eine beschreibende Fehlermeldung zu erhalten, falls beim Versuch, den Authentifizierungsstatus zu ermitteln, ein Fehler aufgetreten ist (leere Zeichenfolge bei erfolgreichem Abschluss der Prüfung).
 
 >[!NOTE]
 > 
->Wenn Sie das aktuelle System für [erweiterte Fehlerberichterstattung“ verwenden](/help/authentication/integration-guide-programmers/legacy/error-reporting/error-reporting.md) können Sie den an diese Funktion gesendeten Parameter „errorCode“ ignorieren.  Das Flag isAuthenticated ist jedoch weiterhin für das Tracking des Authentifizierungsstatus eines Benutzers im Berechtigungsfluss von Nutzen
+>Wenn Sie das aktuelle [erweiterte Fehlerberichterstattungssystem](/help/authentication/integration-guide-programmers/legacy/error-reporting/error-reporting.md) verwenden, können Sie den an diese Funktion gesendeten errorCode-Parameter ignorieren.  Das Flag isAuthenticated ist jedoch weiterhin für das Tracking des Authentifizierungsstatus eines Benutzers im Berechtigungsfluss von Nutzen
 
 
 **Parameter:**
 
 - *isAuthenticated* - Bietet einen Authentifizierungsstatus: 1 (authentifiziert) oder 0 (nicht authentifiziert).
-- *errorCode* - Alle Fehler, die beim Bestimmen des Authentifizierungsstatus aufgetreten sind. Eine leere Zeichenfolge, falls keine vorhanden ist.
+- *errorCode* - Alle Fehler, die beim Ermitteln des Authentifizierungsstatus aufgetreten sind. Eine leere Zeichenfolge, falls keine vorhanden ist.
 
 
 **Ausgelöst durch:** [checkAuthentication()](#checkauthn-checkauthn), [getAuthentication()](#getauthenticationredirecturl-getauthenticationredirecturl), [checkAuthorization()](#checkauthorizationinresourceid-checkauthorizationinresourceid)
 
 </br>
 
-[Nach oben](#top)
+[Zurück zum Anfang](#top)
 
 </br>
 
@@ -451,7 +451,7 @@ Sie müssen diese Callbacks implementieren, um die Antworten auf Ihre asynchrone
 >
 >Der Gerätetyp und das Betriebssystem werden mithilfe einer öffentlichen Java-Bibliothek (<http://java.net/projects/user-agent-utils>) und der Benutzeragenten-Zeichenfolge abgeleitet. Beachten Sie, dass diese Informationen nur als grobe Möglichkeit bereitgestellt werden, Betriebsmetriken in Gerätekategorien aufzuschlüsseln, aber dass Adobe keine Verantwortung für falsche Ergebnisse übernehmen kann. Bitte verwenden Sie die neue Funktion entsprechend.
 
-**Beschreibung:** Implementieren Sie diesen Callback, um Tracking-Daten zu erhalten, wenn bestimmte Ereignisse eintreten. Sie können dies beispielsweise verwenden, um zu verfolgen, wie viele Benutzer sich mit denselben Anmeldeinformationen angemeldet haben. Das Tracking ist derzeit nicht konfigurierbar. Bei der Adobe Pass-Authentifizierung 1.6 meldet `sendTrackingData()` auch Informationen zum Gerät, zum Access Enabler-Client und zum Betriebssystemtyp. Der `sendTrackingData()` Callback bleibt abwärtskompatibel.
+**Beschreibung:** Implementieren Sie diesen Callback, um Tracking-Daten zu erhalten, wenn bestimmte Ereignisse eintreten. Sie können dies beispielsweise verwenden, um zu verfolgen, wie viele Benutzer sich mit denselben Anmeldeinformationen angemeldet haben. Das Tracking ist derzeit nicht konfigurierbar. Bei Adobe Pass Authentication 1.6 meldet `sendTrackingData()` auch Informationen über das Gerät, den Access Enabler-Client und den Betriebssystemtyp. Der Callback `sendTrackingData()` bleibt abwärtskompatibel.
 
 - Mögliche Werte für den Gerätetyp:
   - Rechner
@@ -505,24 +505,24 @@ Die Daten sind für jeden Ereignistyp spezifisch:
 
 </br>
 
-[Nach oben](#top)
+[Zurück zum Anfang](#top)
 
 </br>
 
 ## setToken(inRequestedResourceID, inToken) {#setToken(inRequestedResourceID,inToken)}
 
-**Beschreibung:** Implementieren Sie diesen Rückruf, um das kurzlebige Medien-Token (inToken) und die ID der Ressource (inRequestedResourceID) zu erhalten, für die eine Autorisierungsanfrage oder eine Anfrage zur Überprüfung der Autorisierung ausgeführt und erfolgreich abgeschlossen wurde.
+**Beschreibung:** Implementieren Sie diesen Callback, um das kurzlebige Medien-Token (inToken) und die ID der Ressource (inRequestedResourceID) zu erhalten, für die eine Autorisierungsanfrage oder eine Anfrage zur Überprüfung der Autorisierung durchgeführt wurde und erfolgreich abgeschlossen wurde.
 
-**Ausgelöst von:** [checkAuthorization()](#checkAuthZ), [getAuthorization()](#getAuthZ)
+**Ausgelöst durch:** [checkAuthorization()](#checkAuthZ), [getAuthorization()](#getAuthZ)
 </br>
 
-[Nach oben](#top)
+[Zurück zum Anfang](#top)
 
 </br>
 
 ## tokenRequestFailed(inRequestedResourceID, inRequestErrorCode, inRequestDetailedErrorMessage) {#token-request-failed-error-msg}
 
-**Beschreibung:** Implementieren Sie diesen Callback, der signalisiert werden soll, wenn eine Autorisierungs- oder eine Prüfautorisierungsanfrage fehlgeschlagen ist. Optional kann von einem MVPD verwendet werden, um eine benutzerdefinierte Nachricht bereitzustellen, die vom Programmierer angezeigt wird.
+**Beschreibung:** Implementieren Sie diesen Callback, um signalisiert zu werden, wenn eine Autorisierungs- oder eine Prüfautorisierungsanfrage fehlgeschlagen ist. Optional kann von einem MVPD verwendet werden, um eine benutzerdefinierte Nachricht bereitzustellen, die vom Programmierer angezeigt wird.
 
 >[!IMPORTANT]
 >
@@ -531,45 +531,45 @@ Die Daten sind für jeden Ereignistyp spezifisch:
 **Parameter:**
 
 - *inRequestedResourceID* - Eine Zeichenfolge, die die Ressourcen-ID angibt, die bei der Autorisierungsanfrage verwendet wurde.
-- *inRequestErrorCode* - Eine Zeichenfolge, die den Adobe Pass-Authentifizierungsfehler-Code anzeigt und den Grund für den Fehler angibt. Mögliche Werte sind „User Not Authenticated Error“ und „User Not Authorized Error“; für weitere Details, siehe „Callback-Fehler-Codes“ unten.
-- *inRequestDetailedErrorMessage* - Eine zusätzliche beschreibende Zeichenfolge, die für die Anzeige geeignet ist. Wenn diese beschreibende Zeichenfolge aus irgendeinem Grund nicht verfügbar ist, sendet die Adobe Pass-Authentifizierung eine leere Zeichenfolge **(“„)**.  Dies kann von einem MVPD verwendet werden, um benutzerdefinierte Fehlermeldungen oder verkaufsbezogene Nachrichten zu übergeben. Wenn beispielsweise einem Abonnenten die Autorisierung für eine Ressource verweigert wird, kann der MVPD mit einem `*inRequestDetailedErrorMessage*` antworten, z. B.: &quot;**Sie haben derzeit keinen Zugriff auf diesen Kanal in Ihrem Paket. Wenn Sie Ihr Paket aktualisieren möchten, klicken Sie \*hier\*.“** Die Nachricht wird von der Adobe Pass-Authentifizierung über diesen Callback an die Website des Programmierers weitergeleitet. Der Programmierer hat dann die Möglichkeit, sie anzuzeigen oder zu ignorieren. Die Adobe Pass-Authentifizierung kann auch `*inRequestDetailedErrorMessage*` verwenden, um den Programmierer über die Bedingung zu informieren, die zu einem Fehler geführt haben könnte. Beispiel: **„Bei der Kommunikation mit dem Autorisierungsdienst des Anbieters ist ein Netzwerkfehler aufgetreten“.**
+- *inRequestErrorCode* - Eine Zeichenfolge, die den Adobe Pass-Authentifizierungsfehler-Code anzeigt, der den Grund für den Fehler angibt. Mögliche Werte sind „User Not Authenticated Error“ und „User Not Authorized Error“. Weitere Informationen finden Sie unter „Callback-Fehler-Codes“ unten.
+- *inRequestDetailedErrorMessage* - Eine zusätzliche beschreibende Zeichenfolge, die zur Anzeige geeignet ist. Wenn diese beschreibende Zeichenfolge aus irgendeinem Grund nicht verfügbar ist, sendet die Adobe Pass-Authentifizierung eine leere Zeichenfolge **(“„)**.  Dies kann von einem MVPD verwendet werden, um benutzerdefinierte Fehlermeldungen oder verkaufsbezogene Nachrichten zu übergeben. Wenn beispielsweise einem Abonnenten die Autorisierung für eine Ressource verweigert wird, kann der MVPD mit einer `*inRequestDetailedErrorMessage*` antworten, z. B.: **„Sie haben derzeit keinen Zugriff auf diesen Kanal in Ihrem Paket. Wenn Sie Ihr Paket aktualisieren möchten, klicken Sie \*hier\*.“** Die Nachricht wird von der Adobe Pass-Authentifizierung über diesen Callback an die Website des Programmierers weitergeleitet. Der Programmierer hat dann die Möglichkeit, sie anzuzeigen oder zu ignorieren. Die Adobe Pass-Authentifizierung kann auch `*inRequestDetailedErrorMessage*` verwenden, um den Programmierer über die Bedingung zu informieren, die zu einem Fehler geführt haben könnte. Beispiel: **„Bei der Kommunikation mit dem Autorisierungsdienst des Anbieters ist ein Netzwerkfehler aufgetreten“.**
 
 
 
-**Ausgelöst von:** [checkAuthorization()](#checkauthorizationinresourceid-checkauthorizationinresourceid), [getAuthorization()](#getauthorizationinresourceid-redirecturl-getauthorizationinresourceidredirecturl)
+**Ausgelöst durch:** [checkAuthorization()](#checkauthorizationinresourceid-checkauthorizationinresourceid), [getAuthorization()](#getauthorizationinresourceid-redirecturl-getauthorizationinresourceidredirecturl)
 </br>
 
-[Nach oben](#top)
+[Zurück zum Anfang](#top)
 
 </br>
 
 
 ## preauthorizedResources(authorizedResources) {#preauthorizedResources(authorizedResources)}
 
-**Beschreibung:** Callback, der vom Access Enabler ausgelöst wird, der die Liste der autorisierten Ressourcen bereitstellt, die nach einem Aufruf an `checkPreauthorizedResources()` zurückgegeben wird.
+**Beschreibung:** Callback, ausgelöst durch den Access Enabler, der die Liste der autorisierten Ressourcen bereitstellt, die nach einem Aufruf an `checkPreauthorizedResources()` zurückgegeben wurde.
 
 **Parameter:**
 
 - *authorizedResources*: Die Liste der autorisierten Ressourcen.
 
-**Ausgelöst von:** [checkPreauthorizedResources()](#checkPreauthRes)
+**Ausgelöst durch:** [checkPreauthorizedResources()](#checkPreauthRes)
 </br>
 
-[Nach oben](#top)
+[Zurück zum Anfang](#top)
 
 </br>
 
 ## setMetadataStatus(key, encrypted, data) {#setMetadataStatus(key,encrypted,data)}
 
-**Beschreibung:** Callback, der vom Access Enabler ausgelöst wird, der die über einen `getMetadata()`-Aufruf angeforderten Metadaten bereitstellt.
+**Beschreibung:** Callback, ausgelöst durch den Access Enabler, der die über einen `getMetadata()`-Aufruf angeforderten Metadaten bereitstellt.
 
 **Weitere Informationen:** [Benutzermetadaten](#userMetadata)
 
 **Parameter:**
 
-- *key (Zeichenfolge)*: Der Schlüssel der Metadaten, für die die Anfrage gestellt wurde.
-- *encrypted (Boolescher Wert)*: Ein Flag, das angibt, ob der „Wert“ verschlüsselt ist oder nicht. Wenn dies „true“ ist, ist „value“ tatsächlich eine JSON-Web-verschlüsselte Darstellung des tatsächlichen Werts.
-- *data (JSON-Objekt)*: Ein JSON-Objekt mit der Darstellung der Metadaten.Bei einfachen Anfragen (&#39;`TTL_AUTHN`&#39;, &#39;`TTL_AUTHZ`&#39;, &#39;`DEVICEID`&#39;) ist das Ergebnis eine Zeichenfolge (die die Authentifizierungs-TTL, Autorisierungs-TTL oder Geräte-ID darstellt). Bei einer Benutzermetadaten-Anfrage kann das Ergebnis ein primitives - oder JSON-Objekt sein, das die Metadaten-Payload darstellt. Die tatsächliche Struktur von JSON-Benutzer-Metadatenobjekten ähnelt der folgenden:
+- *key (String)*: Der Schlüssel der Metadaten, für die die Anfrage gestellt wurde.
+- *verschlüsselt (Boolescher Wert)*: Ein Flag, das angibt, ob der „Wert“ verschlüsselt ist oder nicht. Wenn dies „true“ ist, ist „value“ tatsächlich eine JSON-Web-verschlüsselte Darstellung des tatsächlichen Werts.
+- *Daten (JSON-Objekt)*: Ein JSON-Objekt mit der Darstellung der Metadaten.Bei einfachen Anfragen (“`TTL_AUTHN`&quot;, &quot;`TTL_AUTHZ`&quot;, &quot;`DEVICEID`„) ist das Ergebnis eine Zeichenfolge (die die Authentifizierungs-TTL, Autorisierungs-TTL oder Geräte-ID darstellt). Bei einer Benutzermetadaten-Anfrage kann das Ergebnis ein primitives - oder JSON-Objekt sein, das die Metadaten-Payload darstellt. Die tatsächliche Struktur von JSON-Benutzer-Metadatenobjekten ähnelt der folgenden:
 
 ```JSON
     {
@@ -606,22 +606,22 @@ Beispiel:
 
 **Ausgelöst von:** [`getMetadata()`](#getmetadatakey-getmetadata)
 </br>
-[Zurück zum Anfang](#top)
+[Nach oben](#top)
 
 </br>
 
 ## selectedProvider(result) {#selectedProvider(result)}
 
-**Beschreibung:** Implementieren Sie diesen Callback, um die aktuell ausgewählte MVPD und das Ergebnis der Authentifizierung der aktuellen Benutzerin oder des aktuellen Benutzers zu erhalten, die bzw. der im `result`-Parameter eingeschlossen ist. Der `result` ist ein -Objekt mit den folgenden Eigenschaften:
+**Beschreibung:** Implementieren Sie diesen Callback, um den aktuell ausgewählten MVPD und das Ergebnis der Authentifizierung des aktuellen Benutzers zu erhalten, die im Parameter `result` umschlossen sind. Der Parameter `result` ist ein Objekt mit den folgenden Eigenschaften:
 
 - **MVPD** Die aktuell ausgewählte MVPD oder null, wenn keine MVPD ausgewählt wurde.
-- **AE\_**: Das Ergebnis der Authentifizierung für den aktuellen Benutzer, entweder „Neuer Benutzer“, „Benutzer nicht authentifiziert“ oder „Benutzer authentifiziert“
+- **AE\_State** Das Ergebnis der Authentifizierung für den aktuellen Benutzer, entweder „Neuer Benutzer“, „Benutzer nicht authentifiziert“ oder „Benutzer authentifiziert“
 
 **Ausgelöst von:** [getSelectedProvider()](#getSelProv)
 
 </br>
 
-[Nach oben](#top)
+[Zurück zum Anfang](#top)
 
 </br>
 

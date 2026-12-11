@@ -18,19 +18,19 @@ ht-degree: 0%
 
 >[!IMPORTANT]
 >
-> Achten Sie darauf, über die neuesten Ankündigungen zu Produkten der Adobe Pass-Authentifizierung und Stilllegungszeitpläne auf der Seite [Produktankündigungen](/help/authentication/product-announcements.md) auf dem Laufenden zu bleiben.
+> Achten Sie darauf, über die neuesten Ankündigungen zu Produkten der Adobe Pass-Authentifizierung und Stilllegungszeitpläne auf dem Laufenden zu bleiben, die auf der Seite [Produktankündigungen](/help/authentication/product-announcements.md) zusammengefasst sind.
 
 ## Einführung {#intro}
 
 In diesem Dokument werden die Methoden und Callbacks beschrieben, die von der Android SDK für die Adobe Pass-Authentifizierung bereitgestellt werden, welche von der Adobe Pass-Authentifizierungsversion 1.7 und höher unterstützt wird. Die hier beschriebenen Methoden und Callback-Funktionen sind in den Header-Dateien AccessEnabler.h und EntitlementDelegate.h definiert.
 
-Die neueste Android AccessEnabler-SDK finden Sie [&#128279;](https://tve.zendesk.com/hc/en-us/articles/204963219-Android-Native-AccessEnabler-Library) https://tve.zendesk.com/hc/en-us/articles/204963219-Android-Native-AccessEnabler-Library.
+Die neueste Android AccessEnabler-SDK finden Sie unter [https://tve.zendesk.com/hc/en-us/articles/204963219-Android-Native-AccessEnabler-Library](https://tve.zendesk.com/hc/en-us/articles/204963219-Android-Native-AccessEnabler-Library).
 
 
-**Hinweis:** Das Adobe Pass-Authentifizierungsteam empfiehlt die Verwendung nur von (öffentlichen *Adobe Pass-*:
+**Hinweis:** Das Adobe Pass-Authentifizierungsteam empfiehlt die ausschließliche Verwendung von *öffentlichen* Adobe Pass-Authentifizierungs-APIs:
 
-- Öffentliche APIs sind für *unterstützten Clienttypen verfügbar* und vollständig getestet). Für jede öffentliche Funktion stellen wir sicher, dass jeder Client-Typ über eine entsprechende Version der zugehörigen Methode(n) verfügt.</span>
-- Öffentliche APIs müssen so stabil wie möglich sein, um die Abwärtskompatibilität zu unterstützen und sicherzustellen, dass Partnerintegrationen nicht beschädigt werden. Bei nicht *APIs behalten* sich jedoch das Recht vor, ihre Signatur in Zukunft zu ändern. Wenn Sie auf einen bestimmten Fluss stoßen, der nicht durch eine Kombination der aktuellen öffentlichen Adobe Pass-Authentifizierungs-API-Aufrufe unterstützt werden kann, sollten Sie uns dies mitteilen. Unter Berücksichtigung Ihrer Anforderungen können wir die öffentlichen APIs ändern und eine stabile Lösung für die Zukunft bereitstellen.
+- Öffentliche APIs sind *verfügbar und* für alle unterstützten Client-Typen vollständig getestet. Für jede öffentliche Funktion stellen wir sicher, dass jeder Client-Typ über eine entsprechende Version der zugehörigen Methode(n) verfügt.</span>
+- Öffentliche APIs müssen so stabil wie möglich sein, um die Abwärtskompatibilität zu unterstützen und sicherzustellen, dass Partnerintegrationen nicht beschädigt werden. Für *nicht*-öffentliche APIs behalten wir uns jedoch das Recht vor, ihre Signatur in Zukunft zu ändern. Wenn Sie auf einen bestimmten Fluss stoßen, der nicht durch eine Kombination der aktuellen öffentlichen Adobe Pass-Authentifizierungs-API-Aufrufe unterstützt werden kann, sollten Sie uns dies mitteilen. Unter Berücksichtigung Ihrer Anforderungen können wir die öffentlichen APIs ändern und eine stabile Lösung für die Zukunft bereitstellen.
 
 ## Android-API {#api}
 
@@ -69,7 +69,7 @@ Die neueste Android AccessEnabler-SDK finden Sie [&#128279;](https://tve.zendesk
 
 **Parameter:**
 
-- *appContext*: Anwendungskontext von Android.
+- *appContext*: Android-Anwendungskontext.
 - env\_url: Für Tests mit der Adobe-Staging-Umgebung kann env\_url auf „sp.auth-staging.adobe.com“ festgelegt werden
 
 **Veraltet:**
@@ -89,7 +89,7 @@ Die Antwort des Servers enthält eine Liste der MVPDs zusammen mit Konfiguration
 
 Wenn der Parameter *urls* nicht verwendet wird, zielt der resultierende Netzwerkaufruf auf die Standard-Service-Provider-URL ab: die Adobe Release-/Produktionsumgebung.
 
-Wenn ein Wert für den Parameter *urls* angegeben wird, zielt der resultierende Netzwerkaufruf auf alle URLs ab, die im Parameter *urls* angegeben sind. Alle Konfigurationsanfragen werden gleichzeitig in separaten Threads ausgelöst. Bei der Kompilierung der Liste der MVPDs hat die erste Antwort Vorrang. Für jede MVPD in der Liste speichert Access Enabler die URL des zugehörigen Dienstleisters. Alle nachfolgenden Berechtigungsanfragen werden an die URL weitergeleitet, die mit dem Dienstleister verknüpft ist, der während der Konfigurationsphase mit dem Ziel-MVPD gepaart wurde.
+Wenn ein Wert für den Parameter *urls* angegeben wird, bezieht sich der resultierende Netzwerkaufruf auf alle URLs, die im Parameter *urls* angegeben sind. Alle Konfigurationsanfragen werden gleichzeitig in separaten Threads ausgelöst. Bei der Kompilierung der Liste der MVPDs hat die erste Antwort Vorrang. Für jede MVPD in der Liste speichert Access Enabler die URL des zugehörigen Dienstleisters. Alle nachfolgenden Berechtigungsanfragen werden an die URL weitergeleitet, die mit dem Dienstleister verknüpft ist, der während der Konfigurationsphase mit dem Ziel-MVPD gepaart wurde.
 
 | API-Aufruf: Anfordererkonfiguration |
 | --- |
@@ -106,11 +106,11 @@ Wenn ein Wert für den Parameter *urls* angegeben wird, zielt der resultierende 
 
 **Parameter:**
 
-- *RequestorID*: Die eindeutige ID, die dem Programmierer zugeordnet ist. Übergeben Sie die eindeutige ID, die Adobe Ihrer Site zugewiesen hat, wenn Sie sich zum ersten Mal beim Adobe Pass-Authentifizierungs-Service registriert haben.
+- *requestId*: Die eindeutige ID, die dem Programmierer zugeordnet ist. Übergeben Sie die eindeutige ID, die Adobe Ihrer Site zugewiesen hat, wenn Sie sich zum ersten Mal beim Adobe Pass-Authentifizierungs-Service registriert haben.
 
 - *signedRequestorID*: Eine Kopie der Anforderer-ID, die mit Ihrem privaten Schlüssel digital signiert ist. <!--For more details. see [Registering Native Clients](http://tve.helpdocsonline.com/registering-native-clients)-->.
 
-- *urls*: Optionaler Parameter; standardmäßig wird der Adobe-Dienstleister verwendet (http://sp.auth.adobe.com/). Mit diesem Array können Sie Endpunkte für von Adobe bereitgestellte Authentifizierungs- und Autorisierungsdienste angeben (verschiedene Instanzen können zu Debugging-Zwecken verwendet werden). Damit können Sie mehrere Instanzen des Authentifizierungs-Service von Adobe Pass angeben. Dabei besteht die MVPD-Liste aus den Endpunkten aller Dienstleister. Jede MVPD ist mit dem schnellsten Dienstleister verknüpft, d. h. dem Anbieter, der zuerst geantwortet hat und diese MVPD unterstützt.
+- *URLs*: Optionaler Parameter; standardmäßig wird der Adobe-Dienstleister verwendet (http://sp.auth.adobe.com/). Mit diesem Array können Sie Endpunkte für von Adobe bereitgestellte Authentifizierungs- und Autorisierungsdienste angeben (verschiedene Instanzen können zu Debugging-Zwecken verwendet werden). Damit können Sie mehrere Instanzen des Authentifizierungs-Service von Adobe Pass angeben. Dabei besteht die MVPD-Liste aus den Endpunkten aller Dienstleister. Jede MVPD ist mit dem schnellsten Dienstleister verknüpft, d. h. dem Anbieter, der zuerst geantwortet hat und diese MVPD unterstützt.
 
 **Ausgelöste Callbacks:** `setRequestorComplete()`
 
@@ -124,7 +124,7 @@ Veraltet:
 
 ### setRequestComplete {#setRequestorComplete}
 
-**Beschreibung:** Callback, ausgelöst durch den Access Enabler, der Ihrer Anwendung mitteilt, dass die Konfigurationsphase abgeschlossen ist. Dies ist ein Signal, dass die App mit der Ausstellung von Berechtigungsanfragen beginnen kann. Solange die Konfigurationsphase noch nicht abgeschlossen ist, kann die Anwendung keine Berechtigungsanfragen stellen.
+**Beschreibung:** Callback, ausgelöst durch den Access Enabler, der Ihre Anwendung darüber informiert, dass die Konfigurationsphase abgeschlossen ist. Dies ist ein Signal, dass die App mit der Ausstellung von Berechtigungsanfragen beginnen kann. Solange die Konfigurationsphase noch nicht abgeschlossen ist, kann die Anwendung keine Berechtigungsanfragen stellen.
 
 | Callback: Anfordererkonfiguration abgeschlossen |
 | --- |
@@ -134,13 +134,13 @@ Veraltet:
 
 **Parameter:**
 
-- *status*: Kann einen der folgenden Werte annehmen:
+- *Status*: Kann einen der folgenden Werte annehmen:
   - SDK \>= 3.4.0
     - `AccessEnablerConstants.ACCESS_ENABLER_STATUS_SUCCESS` - Konfigurationsphase wurde erfolgreich abgeschlossen
-    - `AccessEnablerConstants.ACCESS_ENABLER_STATUS_ERROR` - Konfigurationsphase ist fehlgeschlagen
+    - `AccessEnablerConstants.ACCESS_ENABLER_STATUS_ERROR` - Konfigurationsphase fehlgeschlagen
   - SDK \&lt; 3.4
     - `AccessEnabler.ACCESS_ENABLER_STATUS_SUCCESS` - Konfigurationsphase wurde erfolgreich abgeschlossen
-    - `AccessEnabler.ACCESS_ENABLER_STATUS_ERROR` - Konfigurationsphase ist fehlgeschlagen
+    - `AccessEnabler.ACCESS_ENABLER_STATUS_ERROR` - Konfigurationsphase fehlgeschlagen
 
 **Ausgelöst von:** `setRequestor()`
 
@@ -148,7 +148,7 @@ Veraltet:
 
 ### setOptions {#setOptions}
 
-**Beschreibung:** Konfiguriert globale SDK-Optionen. Als Argument wird ein **Map\&lt;String, String\>** akzeptiert. Die Werte aus der Zuordnung werden zusammen mit jedem Netzwerkaufruf der SDK an den Server übergeben.
+**Beschreibung:** Konfiguriert globale SDK-Optionen. Sie akzeptiert eine **Zuordnung\&lt;String, String\>** als Argument. Die Werte aus der Zuordnung werden zusammen mit jedem Netzwerkaufruf der SDK an den Server übergeben.
 
 Die Werte werden unabhängig vom aktuellen Fluss (Authentifizierung/Autorisierung) an den Server übergeben. Wenn Sie die Werte ändern möchten, können Sie diese Methode jederzeit aufrufen.
 
@@ -160,7 +160,7 @@ Die Werte werden unabhängig vom aktuellen Fluss (Authentifizierung/Autorisierun
 
 **Parameter:**
 
-- *options*: Eine Zuordnung&lt;String, String> mit globalen SDK-Optionen. Derzeit sind die folgenden Optionen verfügbar:
+- *Optionen*: Eine Zuordnung&lt;Zeichenfolge, Zeichenfolge> mit globalen SDK-Optionen. Derzeit sind die folgenden Optionen verfügbar:
   - **applicationProfile** - Kann verwendet werden, um Server-Konfigurationen basierend auf diesem Wert vorzunehmen.
   - **ap_vi** - Die Experience Cloud-ID (visitorID). Dieser Wert kann später für erweiterte Analyseberichte verwendet werden.
   - **ap_ai** - Die Advertising-ID
@@ -171,7 +171,7 @@ Die Werte werden unabhängig vom aktuellen Fluss (Authentifizierung/Autorisierun
 
 ### checkAuthentication {#checkAuthN}
 
-**Beschreibung:** Prüft den Authentifizierungsstatus. Dies erfolgt, indem im lokalen Token-Speicher nach einem gültigen Authentifizierungstoken gesucht wird. Diese Methode führt keine Netzwerkaufrufe aus, und es wird empfohlen, sie im Haupt-Thread aufzurufen. Sie wird von der Anwendung verwendet, um den Authentifizierungsstatus des Benutzers abzufragen und die Benutzeroberfläche entsprechend zu aktualisieren (d. h. die Benutzeroberfläche für Anmeldung/Abmeldung zu aktualisieren). Der Authentifizierungsstatus wird der Anwendung über den Callback [*setAuthenticationStatus()*](#setAuthNStatus) mitgeteilt.
+**Beschreibung:** Prüft den Authentifizierungsstatus. Dies erfolgt, indem im lokalen Token-Speicher nach einem gültigen Authentifizierungstoken gesucht wird. Diese Methode führt keine Netzwerkaufrufe aus, und es wird empfohlen, sie im Haupt-Thread aufzurufen. Sie wird von der Anwendung verwendet, um den Authentifizierungsstatus des Benutzers abzufragen und die Benutzeroberfläche entsprechend zu aktualisieren (d. h. die Benutzeroberfläche für Anmeldung/Abmeldung zu aktualisieren). Der Authentifizierungsstatus wird der Anwendung über den [*setAuthenticationStatus()*](#setAuthNStatus)-Callback mitgeteilt.
 
 Wenn eine MVPD die Funktion „Authentifizierung pro Anfordernder“ unterstützt, können mehrere Authentifizierungstoken auf einem Gerät gespeichert werden.  Weitere Informationen zu dieser Funktion finden Sie im Abschnitt [Caching-Richtlinien](#$caching) in der technischen Übersicht zu Android.
 
@@ -181,7 +181,7 @@ Wenn eine MVPD die Funktion „Authentifizierung pro Anfordernder“ unterstütz
 
 **Verfügbarkeit:** v1.0+
 
-**Parameter:** none
+**Parameter:** keine
 
 **Ausgelöste Callbacks:** `setAuthenticationStatus()`
 
@@ -192,14 +192,14 @@ Wenn eine MVPD die Funktion „Authentifizierung pro Anfordernder“ unterstütz
 
 **Beschreibung:** Startet den vollständigen Authentifizierungs-Workflow. Sie beginnt mit der Prüfung des Authentifizierungsstatus. Wenn er nicht bereits authentifiziert ist, wird der Zustandscomputer des Authentifizierungsflusses gestartet:
 
-- Wenn der letzte Authentifizierungsversuch erfolgreich war, wird die MVPD-Auswahlphase übersprungen und der Rückruf [*navigateToUrl()*](#navigagteToUrl) ausgelöst. Die Anwendung verwendet diesen Rückruf, um das WebView-Steuerelement zu instanziieren, das dem Benutzer die Anmeldeseite der MVPD anzeigt.
-- Wenn der letzte Authentifizierungsversuch erfolglos war oder der Benutzer sich explizit abgemeldet hat, wird der [*displayProviderDialog()*](#displayProviderDialog) Callback ausgelöst. Ihre Anwendung verwendet diesen Callback, um die MVPD-Auswahlbenutzeroberfläche anzuzeigen. Außerdem muss die App den Authentifizierungsfluss fortsetzen, indem sie die Access Enabler-Bibliothek über die MVPD-Auswahl des Benutzers mithilfe der Methode [setSelectedProvider()](#setSelectedProvider) informiert.
+- Wenn der letzte Authentifizierungsversuch erfolgreich war, wird die MVPD-Auswahlphase übersprungen und der [*navigateToUrl()*](#navigagteToUrl)-Rückruf ausgelöst. Die Anwendung verwendet diesen Rückruf, um das WebView-Steuerelement zu instanziieren, das dem Benutzer die Anmeldeseite der MVPD anzeigt.
+- Wenn der letzte Authentifizierungsversuch nicht erfolgreich war oder der Benutzer sich explizit abgemeldet hat, wird der [*displayProviderDialog()*](#displayProviderDialog)-Rückruf ausgelöst. Ihre Anwendung verwendet diesen Callback, um die MVPD-Auswahlbenutzeroberfläche anzuzeigen. Außerdem muss Ihre App den Authentifizierungsfluss fortsetzen, indem sie die Access Enabler-Bibliothek über die MVPD-Auswahl des Benutzers mithilfe der [setSelectedProvider()](#setSelectedProvider)-Methode informiert.
 
-Da die Anmeldeinformationen der Benutzenden auf der Anmeldeseite von MVPD überprüft werden, muss die Anwendung die verschiedenen Umleitungsvorgänge überwachen, die stattfinden, während sich die Benutzenden auf der Anmeldeseite von MVPD authentifizieren. Wenn die korrekten Anmeldeinformationen eingegeben werden, wird das WebView-Steuerelement an eine benutzerdefinierte URL umgeleitet, die durch die Konstante *AccessEnabler.ADOBEPASS\_REDIRECT\_URL* definiert wird. Diese URL ist nicht zum Laden durch die WebView vorgesehen. Die Anwendung muss diese URL abfangen und dieses Ereignis als Signal interpretieren, dass die Anmeldephase abgeschlossen ist. Anschließend sollte die Steuerung an den Access Enabler übergeben werden, um den Authentifizierungsfluss abzuschließen (durch Aufruf der Methode *getAuthenticationToken()*.
+Da die Anmeldeinformationen der Benutzenden auf der Anmeldeseite von MVPD überprüft werden, muss die Anwendung die verschiedenen Umleitungsvorgänge überwachen, die stattfinden, während sich die Benutzenden auf der Anmeldeseite von MVPD authentifizieren. Wenn die korrekten Anmeldeinformationen eingegeben werden, wird das WebView-Steuerelement an eine benutzerdefinierte URL umgeleitet, die durch die Konstante *AccessEnabler.ADOBEPASS\_REDIRECT\_URL* definiert wird. Diese URL ist nicht zum Laden durch die WebView vorgesehen. Die Anwendung muss diese URL abfangen und dieses Ereignis als Signal interpretieren, dass die Anmeldephase abgeschlossen ist. Anschließend sollte die Steuerung an den Access Enabler übergeben werden, um den Authentifizierungsfluss abzuschließen (durch Aufruf der Methode *getAuthenticationToken()*).
 
 Wenn eine MVPD die Funktion „Authentifizierung pro Anfordernder“ unterstützt, können mehrere Authentifizierungstoken auf einem Gerät gespeichert werden (eines pro Programmierer).  Weitere Informationen zu dieser Funktion finden Sie im Abschnitt [Caching-Richtlinien](#$caching) in der technischen Übersicht zu Android.
 
-Schließlich wird der Authentifizierungsstatus über den Rückruf *setAuthenticationStatus()* an die Anwendung übermittelt.
+Schließlich wird der Authentifizierungsstatus über den *setAuthenticationStatus()*-Callback an die Anwendung übermittelt.
 
 
 
@@ -217,8 +217,8 @@ Schließlich wird der Authentifizierungsstatus über den Rückruf *setAuthentica
 
 **Parameter:**
 
-- *forceAuth*: Ein Flag, das angibt, ob der Authentifizierungsfluss gestartet werden soll, unabhängig davon, ob der Benutzer bereits authentifiziert ist oder nicht.
-- *data*: Eine Karte, die aus Schlüssel-Wert-Paaren besteht, die an den Pay-TV-Pass-Service gesendet werden. Adobe kann diese Daten verwenden, um zukünftige Funktionen zu aktivieren, ohne die SDK zu ändern.
+- *forceAuthn*: Ein Flag, das angibt, ob der Authentifizierungsfluss gestartet werden soll, unabhängig davon, ob der Benutzer bereits authentifiziert ist oder nicht.
+- *Daten*: Eine Zuordnung, die aus Schlüssel-Wert-Paaren besteht, die an den Pay-TV-Pass-Service gesendet werden. Adobe kann diese Daten verwenden, um zukünftige Funktionen zu aktivieren, ohne die SDK zu ändern.
 
 **Ausgelöste Callbacks:** `setAuthenticationStatus(), displayProviderDialog(), navigateToUrl(), sendTrackingData()`
 
@@ -227,7 +227,7 @@ Schließlich wird der Authentifizierungsstatus über den Rückruf *setAuthentica
 
 ### displayProviderDialog {#displayProviderDialog}
 
-**Beschreibung** Durch den Access Enabler ausgelöster Callback, um die Anwendung darüber zu informieren, dass die entsprechenden Benutzeroberflächenelemente instanziiert werden müssen, damit der Benutzer die gewünschte MVPD auswählen kann. Der Callback bietet eine Liste von MVPD-Objekten mit zusätzlichen Informationen, die dazu beitragen können, das Auswahlbenutzeroberflächenbedienfeld korrekt zu erstellen (z. B. die URL, die auf das MVPD-Logo verweist, den Anzeigenamen usw.)
+**Beschreibung** Der vom Access Enabler ausgelöste Callback informiert das Programm darüber, dass die entsprechenden Benutzeroberflächenelemente instanziiert werden müssen, damit der Benutzer die gewünschte MVPD auswählen kann. Der Callback bietet eine Liste von MVPD-Objekten mit zusätzlichen Informationen, die dazu beitragen können, das Auswahlbenutzeroberflächenbedienfeld korrekt zu erstellen (z. B. die URL, die auf das MVPD-Logo verweist, den Anzeigenamen usw.)
 
 Nachdem der Benutzer die gewünschte MVPD ausgewählt hat, muss die Upper-Layer-Anwendung den Authentifizierungsfluss fortsetzen, indem sie *setSelectedProvider()* aufruft und ihr die ID der MVPD übergibt, die der Auswahl des Benutzers entspricht.
 
@@ -235,7 +235,7 @@ Nachdem der Benutzer die gewünschte MVPD ausgewählt hat, muss die Upper-Layer-
 >
 > Abbrechen des Authentifizierungsflusses
 > </br></br>
-> Bitte beachten Sie, dass dies ein Punkt ist, an dem der Benutzer die Möglichkeit hat, die Schaltfläche „Zurück“ zu drücken, was dem Abbruch des Authentifizierungsflusses entspricht. In einem solchen Szenario muss die Anwendung die `setSelectedProvider()` aufrufen und *null* als Parameter übergeben, um dem Access Enabler die Möglichkeit zu geben, seinen Authentifizierungszustand auf seinem Computer zurückzusetzen.
+> Bitte beachten Sie, dass dies ein Punkt ist, an dem der Benutzer die Möglichkeit hat, die Schaltfläche „Zurück“ zu drücken, was dem Abbruch des Authentifizierungsflusses entspricht. In einem solchen Szenario muss Ihre Anwendung die Methode `setSelectedProvider()` aufrufen und *null* als Parameter übergeben, um dem Access Enabler die Möglichkeit zu geben, seinen Authentifizierungsstatus auf seinem Computer zurückzusetzen.
 
 | Callback: Anzeigen der MVPD-Auswahlbenutzeroberfläche |
 | --- |
@@ -260,7 +260,7 @@ Wenn die ausgewählte MVPD eine TempPass-MVPD ist, wird sie automatisch mit dies
 
 Beachten Sie, dass dies für den temporären Pass zu Werbezwecken nicht möglich ist, wenn zusätzliche Parameter für die getAuthentication()-Methode angegeben werden.
 
-Wenn *null* als Parameter übergeben wird, geht Access Enabler davon aus, dass der Benutzer den Authentifizierungsfluss abgebrochen hat (d. h. die Schaltfläche „Zurück“ gedrückt hat), und antwortet, indem er den Authentifizierungsstatus-Computer zurücksetzt und den Callback *setAuthenticationStatus()* mit dem `AccessEnablerConstants.PROVIDER_NOT_SELECTED_ERROR` Fehlercode aufruft.
+Wenn *null* als Parameter übergeben wird, geht Access Enabler davon aus, dass der Benutzer den Authentifizierungsfluss abgebrochen hat (d. h. die Schaltfläche „Zurück“ gedrückt hat), und antwortet, indem er den Authentifizierungsstatus-Computer zurücksetzt und den Callback *setAuthenticationStatus()* mit dem Fehlercode `AccessEnablerConstants.PROVIDER_NOT_SELECTED_ERROR` aufruft.
 
 | API-Aufruf: Festlegen des aktuell ausgewählten Anbieters |
 | --- |
@@ -268,7 +268,7 @@ Wenn *null* als Parameter übergeben wird, geht Access Enabler davon aus, dass d
 
 **Verfügbarkeit:** v1.0+
 
-**Parameter:** none
+**Parameter:** keine
 
 **Ausgelöste Callbacks:** `setAuthenticationStatus(), sendTrackingData(), navigateToUrl()`
 
@@ -277,9 +277,9 @@ Wenn *null* als Parameter übergeben wird, geht Access Enabler davon aus, dass d
 
 ### navigateToUrl {#navigagteToUrl}
 
-**Veraltet:** ab Android SDK 3.0 wird navigateToUrl nur verwendet, wenn die benutzerdefinierte Registerkarte &quot;Chrome&quot; nicht auf dem Gerät vorhanden ist
+**Veraltet:** Ab Android SDK 3.0 wird „navigateToUrl“ nur verwendet, wenn die benutzerdefinierte Registerkarte &quot;Chrome&quot; nicht auf dem Gerät vorhanden ist
 
-**Beschreibung:** Callback, der durch den Access Enabler ausgelöst wird, der die Anwendung darüber informiert, dass die Anmeldeseite von MVPD angezeigt werden muss, um seine Anmeldeinformationen einzugeben. Der Access Enabler gibt als Parameter die URL der MVPD-Anmeldeseite weiter. Die Anwendung muss ein WebView-Steuerelement instanziieren und an diese URL weiterleiten. Außerdem muss die Anwendung die vom WebView-Steuerelement geladenen URLs überwachen und den Weiterleitungsvorgang abfangen, der auf die von der `AccessEnabler.ADOBEPASS_REDIRECT_URL (deprecated)` definierte benutzerdefinierte URL abzielt. Bei diesem Ereignis muss die Anwendung das WebView-Steuerelement entweder schließen oder ausblenden und das Steuerelement durch Aufruf der Methode *getAuthenticationToken() an die Access Enabler-Bibliothek*. Access Enabler schließt den Authentifizierungsfluss ab, indem es das Authentifizierungstoken vom Back-End-Server abruft und lokal im Token-Speicher speichert.
+**Beschreibung:** Callback, ausgelöst durch den Access Enabler, der die Anwendung darüber informiert, dass die Anmeldeseite von MVPD angezeigt werden muss, um seine Anmeldeinformationen einzugeben. Der Access Enabler gibt als Parameter die URL der MVPD-Anmeldeseite weiter. Die Anwendung muss ein WebView-Steuerelement instanziieren und an diese URL weiterleiten. Außerdem muss die Anwendung die vom WebView-Steuerelement geladenen URLs überwachen und den Weiterleitungsvorgang abfangen, der auf die von der `AccessEnabler.ADOBEPASS_REDIRECT_URL (deprecated)`-Konstante definierte benutzerdefinierte URL abzielt. Bei diesem Ereignis muss die Anwendung das WebView-Steuerelement entweder schließen oder ausblenden und das Steuerelement durch Aufruf der *getAuthenticationToken()*-Methode an die Access Enabler-Bibliothek zurückgeben. Access Enabler schließt den Authentifizierungsfluss ab, indem es das Authentifizierungstoken vom Back-End-Server abruft und lokal im Token-Speicher speichert.
 
 >[!WARNING]
 >
@@ -302,9 +302,9 @@ Wenn *null* als Parameter übergeben wird, geht Access Enabler davon aus, dass d
 
 ### getAuthenticationToken {#getAuthNToken}
 
-**Veraltet:** Ab Android SDK 3.0 wird diese Methode nicht mehr von der Anwendung aus verwendet, da die benutzerdefinierte Registerkarte Chrome für die Authentifizierung verwendet wird.
+**Veraltet:** Ab Android SDK 3.0 wird diese Methode nicht mehr von der Anwendung aus verwendet, da die benutzerdefinierte Registerkarte &quot;Chrome&quot; für die Authentifizierung verwendet wird.
 
-**Beschreibung:** Schließt den Authentifizierungsfluss ab, indem das Authentifizierungstoken vom Backend-Server angefordert wird. Diese Methode sollte von der Anwendung nur als Antwort auf ein Ereignis aufgerufen werden, bei dem das WebView-Steuerelement, das die MVPD-Anmeldeseite hostet, an die von der `AccessEnabler.ADOBEPASS_REDIRECT_URL` definierte benutzerdefinierte URL umgeleitet wird.
+**Beschreibung:** Schließt den Authentifizierungsfluss ab, indem das Authentifizierungstoken vom Backend-Server angefordert wird. Diese Methode sollte von der Anwendung nur als Antwort auf ein Ereignis aufgerufen werden, bei dem das WebView-Steuerelement, das die Anmeldeseite von MVPD hostet, an die benutzerdefinierte URL umgeleitet wird, die durch die Konstante `AccessEnabler.ADOBEPASS_REDIRECT_URL` definiert ist.
 
 | API-Aufruf: Authentifizierungs-Token abrufen |
 | --- |
@@ -314,7 +314,7 @@ Wenn *null* als Parameter übergeben wird, geht Access Enabler davon aus, dass d
 
 **Parameter:**
 
-- *Cookies*: Cookies, die in der Ziel-Domain gesetzt werden (eine Referenzimplementierung finden Sie im Demoprogramm in SDK).
+- *Cookies*: Cookies, die in der Ziel-Domain gesetzt werden (eine Referenzimplementierung finden Sie in der Demoanwendung in SDK).
 
 **Ausgelöste Callbacks:** `setAuthenticationStatus()`, `sendTrackingData()`
 
@@ -339,12 +339,12 @@ bei Bedarf zusätzliche Informationen zur Fehlerursache angeben.
 
 **Parameter:**
 
-- *status*: Kann einen der folgenden Werte annehmen:
+- *Status*: Kann einen der folgenden Werte annehmen:
   - `AccessEnablerConstants.ACCESS_ENABLER_STATUS_SUCCESS` - Authentifizierungsfluss wurde erfolgreich abgeschlossen
   - `AccessEnablerConstants.ACCESS_ENABLER_STATUS_ERROR` - Authentifizierungsfluss fehlgeschlagen
-- *code*: Fehlerursache. Wenn *status* den Wert `AccessEnablerConstants.ACCESS_ENABLER_STATUS_SUCCESS` hat, ist *code* eine leere Zeichenfolge (d. h. definiert durch die `AccessEnablerConstants.USER_AUTHENTICATED`). Im Falle eines Fehlers kann dieser Parameter einen der folgenden Werte annehmen:
-  - `AccessEnablerConstants.USER_NOT_AUTHENTICATED_ERROR` - Der Benutzer ist nicht authentifiziert. Als Antwort auf den Aufruf der *checkAuthentication()*-Methode, wenn im Cache des lokalen Tokens kein gültiges Authentifizierungstoken vorhanden ist.
-  - `AccessEnablerConstants.PROVIDER_NOT_SELECTED_ERROR` - AccessEnabler hat den Authentifizierungsstatus-Computer zurückgesetzt, nachdem die Upper-Layer-Anwendung (*)* wurde, um den Authentifizierungsfluss abzubrechen`setSelectedProvider()`.  Vermutlich hat der Benutzer den Authentifizierungsfluss abgebrochen (d.h. die Schaltfläche „Zurück“ gedrückt).
+- *Code*: Fehlerursache. Wenn *status* `AccessEnablerConstants.ACCESS_ENABLER_STATUS_SUCCESS` ist, dann ist *code* eine leere Zeichenfolge (d. h. definiert durch die Konstante `AccessEnablerConstants.USER_AUTHENTICATED`). Im Falle eines Fehlers kann dieser Parameter einen der folgenden Werte annehmen:
+  - `AccessEnablerConstants.USER_NOT_AUTHENTICATED_ERROR` - Der Benutzer ist nicht authentifiziert. Als Antwort auf den Aufruf der Methode *checkAuthentication()*, wenn im Cache des lokalen Tokens kein gültiges Authentifizierungstoken vorhanden ist.
+  - `AccessEnablerConstants.PROVIDER_NOT_SELECTED_ERROR` - AccessEnabler hat den Authentifizierungsstatus-Computer zurückgesetzt, nachdem die Anwendung der oberen Ebene *null* an `setSelectedProvider()` übergeben hat, um den Authentifizierungsfluss abzubrechen.  Vermutlich hat der Benutzer den Authentifizierungsfluss abgebrochen (d.h. die Schaltfläche „Zurück“ gedrückt).
   - `AccessEnablerConstants.GENERIC_AUTHENTICATION_ERROR` - Der Authentifizierungsfluss ist aus Gründen wie der Nichtverfügbarkeit des Netzwerks oder dem expliziten Abbruch des Authentifizierungsflusses fehlgeschlagen.
 
 **Ausgelöst von:** `checkAuthentication(), getAuthentication(), checkAuthorization()`
@@ -354,7 +354,7 @@ bei Bedarf zusätzliche Informationen zur Fehlerursache angeben.
 
 ### checkPreauthorizedResources {#checkPreauth}
 
->**Veraltet:** Ab Android SDK 3.6 ersetzt die vorautorisierte API checkPreauthorizedResources und stellt erweiterte Fehlercodes bereit.
+>**Veraltet:** Ab Android SDK 3.6 ersetzt die Vorabautorisierungs-API checkPreauthorizedResources und stellt erweiterte Fehlercodes bereit.
 
 **Beschreibung:** Diese Methode wird von der Anwendung verwendet, um festzustellen, ob der Benutzer bereits berechtigt ist, bestimmte geschützte Ressourcen anzuzeigen. Der primäre Zweck dieser Methode besteht darin, Informationen abzurufen, die zum Dekorieren der Benutzeroberfläche verwendet werden können (z. B. die Angabe des Zugriffsstatus mit Sperren- und Entsperren-Symbolen).
 
@@ -364,16 +364,16 @@ bei Bedarf zusätzliche Informationen zur Fehlerursache angeben.
 
 **Verfügbarkeit:** v1.3+
 
-**Parameter:** Der `resources` ist ein Array von Ressourcen, für die die Autorisierung überprüft werden soll. Jedes Element in der Liste sollte eine Zeichenfolge sein, die die Ressourcen-ID darstellt. Die Ressourcen-ID unterliegt denselben Einschränkungen wie die Ressourcen-ID im `getAuthorization()`-Aufruf, d. h. sie sollte ein vereinbarter Wert sein, der zwischen dem Programmierer und dem MVPD oder einem RSS-Medienfragment festgelegt wird.
+**Parameter:** Der Parameter `resources` ist ein Array von Ressourcen, deren Autorisierung überprüft werden muss. Jedes Element in der Liste sollte eine Zeichenfolge sein, die die Ressourcen-ID darstellt. Die Ressourcen-ID unterliegt denselben Einschränkungen wie die Ressourcen-ID im Aufruf `getAuthorization()`, d. h. sie sollte ein vereinbarter Wert sein, der zwischen dem Programmierer und dem MVPD oder einem RSS-Medienfragment festgelegt wird.
 
-**Rückruf ausgelöst:** `preauthorizedResources()`
+**Ausgelöster Callback:** `preauthorizedResources()`
 
 [Zurück zur Android-API…](#api)
 
 
 ### checkPreauthorizedResources {#checkPreauth2}
 
-**Veraltet:** Ab Android SDK 3.6 ersetzt die vorautorisierte API checkPreauthorizedResources und stellt erweiterte Fehlercodes bereit.
+**Veraltet:** Ab Android SDK 3.6 ersetzt die Vorabautorisierungs-API checkPreauthorizedResources und stellt erweiterte Fehlercodes bereit.
 
 **Beschreibung:** Diese Methode wird von der Anwendung verwendet, um festzustellen, ob der Benutzer bereits berechtigt ist, bestimmte geschützte Ressourcen anzuzeigen. Der primäre Zweck dieser Methode besteht darin, Informationen abzurufen, die zum Dekorieren der Benutzeroberfläche verwendet werden können (z. B. die Angabe des Zugriffsstatus mit Sperren- und Entsperren-Symbolen).
 
@@ -383,17 +383,17 @@ bei Bedarf zusätzliche Informationen zur Fehlerursache angeben.
 
 **Verfügbarkeit:** v3.1+
 
-**Parameter:** Der `resources` ist ein Array von Ressourcen, für die die Autorisierung überprüft werden soll. Jedes Element in der Liste sollte eine Zeichenfolge sein, die die Ressourcen-ID darstellt. Die Ressourcen-ID unterliegt denselben Einschränkungen wie die Ressourcen-ID im `getAuthorization()`-Aufruf, d. h. sie sollte ein vereinbarter Wert sein, der zwischen dem Programmierer und dem MVPD oder einem RSS-Medienfragment festgelegt wird.
+**Parameter:** Der Parameter `resources` ist ein Array von Ressourcen, deren Autorisierung überprüft werden muss. Jedes Element in der Liste sollte eine Zeichenfolge sein, die die Ressourcen-ID darstellt. Die Ressourcen-ID unterliegt denselben Einschränkungen wie die Ressourcen-ID im Aufruf `getAuthorization()`, d. h. sie sollte ein vereinbarter Wert sein, der zwischen dem Programmierer und dem MVPD oder einem RSS-Medienfragment festgelegt wird.
 
 Der Parameter `cache` gibt an, ob die zwischengespeicherte Antwort vor der Autorisierung verwendet werden kann oder nicht. Standardmäßig ist der Zwischenspeicher „true“, dann gibt die SDK eine zuvor zwischengespeicherte Antwort zurück, sofern verfügbar.
 
-**Rückruf ausgelöst:** `preauthorizedResources()`
+**Ausgelöster Callback:** `preauthorizedResources()`
 
 [Zurück zur Android-API…](#api)
 
 ### preauthorizedResources {#preauthResources}
 
-**Veraltet:** Ab Android SDK 3.6 ersetzt die vorautorisierte API checkPreauthorizedResources und stellt erweiterte Fehlercodes bereit. preauthorizedResources-Callback wird in der neuen API nicht aufgerufen.
+**Veraltet:** Ab Android SDK 3.6 ersetzt die Vorabautorisierungs-API checkPreauthorizedResources und stellt erweiterte Fehlercodes bereit. preauthorizedResources-Callback wird in der neuen API nicht aufgerufen.
 
 
 **Beschreibung:** Callback, ausgelöst durch checkPreauthorizedResources(). Stellt eine Liste der Ressourcen bereit, die der Benutzer bereits anzeigen darf.
@@ -404,7 +404,7 @@ Der Parameter `cache` gibt an, ob die zwischengespeicherte Antwort vor der Autor
 
 **Verfügbarkeit:** v1.3+
 
-**Parameter:** Der `resources` ist ein Array von Ressourcen, für die der Benutzer bereits berechtigt ist, sie anzuzeigen.
+**Parameter:** Der Parameter `resources` ist ein Array von Ressourcen, für die der Benutzer bereits berechtigt ist, sie anzuzeigen.
 
 **Ausgelöst von:** `checkPreauthorizedResources()`
 
@@ -412,7 +412,7 @@ Der Parameter `cache` gibt an, ob die zwischengespeicherte Antwort vor der Autor
 
 ### <span id="checkAuthZ"></span>checkAuthorization
 
-**Beschreibung:** Diese Methode wird von der Anwendung verwendet, um den Autorisierungsstatus zu überprüfen. Zunächst wird der Authentifizierungsstatus überprüft. Wenn die Methode nicht authentifiziert ist *wird der Rückruf* setTokenRequestFailed() ausgelöst und die Methode beendet. Wenn der Benutzer authentifiziert ist, führt dies auch zu einem Trigger des Autorisierungsflusses. Siehe Details zur Methode *getAuthorization(*.
+**Beschreibung:** Diese Methode wird von der Anwendung verwendet, um den Autorisierungsstatus zu überprüfen. Zunächst wird der Authentifizierungsstatus überprüft. Wenn die Methode nicht authentifiziert ist, wird der *setTokenRequestFailed()*-Rückruf ausgelöst und die Methode beendet. Wenn der Benutzer authentifiziert ist, führt dies auch zu einem Trigger des Autorisierungsflusses. Siehe Details zur Methode *getAuthorization()*.
 
 | API-Aufruf: Autorisierungsstatus überprüfen |
 | --- |
@@ -429,7 +429,7 @@ Der Parameter `cache` gibt an, ob die zwischengespeicherte Antwort vor der Autor
 **Parameter:**
 
 - *resourceId*: Die ID der Ressource, für die der Benutzer eine Autorisierung anfordert.
-- *data*: Eine Karte, die aus Schlüssel-Wert-Paaren besteht, die an den Pay-TV-Pass-Service gesendet werden. Adobe kann diese Daten verwenden, um zukünftige Funktionen zu aktivieren, ohne die SDK zu ändern.
+- *Daten*: Eine Zuordnung, die aus Schlüssel-Wert-Paaren besteht, die an den Pay-TV-Pass-Service gesendet werden. Adobe kann diese Daten verwenden, um zukünftige Funktionen zu aktivieren, ohne die SDK zu ändern.
 
 **Ausgelöste Callbacks:** `tokenRequestFailed(), setToken(),sendTrackingData(), setAuthenticationStatus()`
 
@@ -438,7 +438,7 @@ Der Parameter `cache` gibt an, ob die zwischengespeicherte Antwort vor der Autor
 
 ### <span id="getAuthZ"></span>getAuthorization
 
-**Beschreibung:** Diese Methode wird von der Anwendung verwendet, um den Autorisierungsfluss zu starten. Wenn der Benutzer noch nicht authentifiziert ist, wird auch der Authentifizierungsfluss initiiert. Wenn der Benutzer authentifiziert wird, fährt der Access Enabler fort, Anfragen für das Autorisierungs-Token (wenn kein gültiges Autorisierungs-Token im lokalen Token-Cache vorhanden ist) und für das kurzlebige Medien-Token zu stellen. Sobald das kurze Medien-Token abgerufen wurde, wird der Autorisierungsfluss als abgeschlossen betrachtet. Der *setToken()*-Rückruf wird ausgelöst und das kurze Medien-Token wird als Parameter an die Anwendung gesendet. Wenn die Autorisierung aus irgendeinem Grund fehlschlägt, wird der Callback *tokenRequestFailed()* ausgelöst und der Fehlercode und die Details werden bereitgestellt.
+**Beschreibung:** Diese Methode wird von der Anwendung verwendet, um den Autorisierungsfluss zu starten. Wenn der Benutzer noch nicht authentifiziert ist, wird auch der Authentifizierungsfluss initiiert. Wenn der Benutzer authentifiziert wird, fährt der Access Enabler fort, Anfragen für das Autorisierungs-Token (wenn kein gültiges Autorisierungs-Token im lokalen Token-Cache vorhanden ist) und für das kurzlebige Medien-Token zu stellen. Sobald das kurze Medien-Token abgerufen wurde, wird der Autorisierungsfluss als abgeschlossen betrachtet. Der Callback *setToken()* wird ausgelöst und das Kurz-Medien-Token wird als Parameter an die Anwendung gesendet. Wenn die Autorisierung aus irgendeinem Grund fehlschlägt, wird der Callback *tokenRequestFailed()* ausgelöst und der Fehler-Code und die Details werden bereitgestellt.
 
 | API-Aufruf: Initiieren des Autorisierungsflusses |
 | --- |
@@ -455,13 +455,13 @@ Der Parameter `cache` gibt an, ob die zwischengespeicherte Antwort vor der Autor
 **Parameter:**
 
 - *resourceId*: Die ID der Ressource, für die der Benutzer eine Autorisierung anfordert.
-- *data*: Eine Karte, die aus Schlüssel-Wert-Paaren besteht, die an den Pay-TV-Pass-Service gesendet werden. Adobe kann diese Daten verwenden, um zukünftige Funktionen zu aktivieren, ohne die SDK zu ändern.
+- *Daten*: Eine Zuordnung, die aus Schlüssel-Wert-Paaren besteht, die an den Pay-TV-Pass-Service gesendet werden. Adobe kann diese Daten verwenden, um zukünftige Funktionen zu aktivieren, ohne die SDK zu ändern.
 
 **Ausgelöste Callbacks:** `tokenRequestFailed(), setToken(), sendTrackingData()`
 
 >[!WARNING]
 >
-> **Zusätzliche Callbacks ausgelöst** <br> Diese Methode kann auch die folgenden Callbacks mit Trigger versehen (wenn der Authentifizierungsfluss ebenfalls initiiert wird): *setAuthenticationStatus()*, *displayProviderDialog()*, *navigateToUrl()*
+> **Zusätzliche ausgelöste Callbacks** <br> Bei dieser Methode können auch die folgenden Callbacks mit Triggern versehen werden (wenn der Authentifizierungsfluss ebenfalls initiiert wurde): *setAuthenticationStatus()*, *displayProviderDialog()*, *navigateToUrl()*
 
 **HINWEIS: Verwenden Sie nach Möglichkeit checkAuthorization() anstelle von getAuthorization(). Die Methode getAuthorization() startet einen vollständigen Authentifizierungsfluss (wenn der Benutzer nicht authentifiziert ist), was zu einer komplizierten Implementierung auf Seiten des Programmierers führen kann.**
 
@@ -470,7 +470,7 @@ Der Parameter `cache` gibt an, ob die zwischengespeicherte Antwort vor der Autor
 
 ### setToken {#setToken}
 
-**Beschreibung:** Callback, ausgelöst durch den Access Enabler, der Ihrer Anwendung mitteilt, dass der Autorisierungsfluss erfolgreich abgeschlossen wurde. Das kurzlebige Medien-Token wird ebenfalls als Parameter bereitgestellt.
+**Beschreibung:** Callback, ausgelöst durch den Access Enabler, der Ihre Anwendung darüber informiert, dass der Autorisierungsfluss erfolgreich abgeschlossen wurde. Das kurzlebige Medien-Token wird ebenfalls als Parameter bereitgestellt.
 
 | Callback: Autorisierungsfluss erfolgreich abgeschlossen |
 | --- |
@@ -480,17 +480,17 @@ Der Parameter `cache` gibt an, ob die zwischengespeicherte Antwort vor der Autor
 
 **Parameter:**
 
-- *token*: Das kurzlebige Medien-Token
+- *Token*: Das kurzlebige Medien-Token
 - *resourceId*: Die Ressource, für die die Autorisierung abgerufen wurde
 
-**Ausgelöst durch:** `checkAuthorization()`, `getAuthorization()`
+**Ausgelöst von:** `checkAuthorization()`, `getAuthorization()`
 
 
 [Zurück zur Android-API…](#api)
 
 ### tokenRequestFailed {#tokenRequestFailed}
 
-**Beschreibung:** Callback, der vom Access Enabler ausgelöst wird, der die Anwendung der oberen Ebene darüber informiert, dass der Autorisierungsfluss fehlgeschlagen ist.
+**Beschreibung:** Callback, ausgelöst durch den Access Enabler, der die Anwendung der oberen Ebene darüber informiert, dass der Autorisierungsfluss fehlgeschlagen ist.
 
 | Callback: Autorisierungsfluss fehlgeschlagen |
 | --- |
@@ -501,8 +501,8 @@ Der Parameter `cache` gibt an, ob die zwischengespeicherte Antwort vor der Autor
 **Parameter:**
 
 - *resourceId*: Die Ressource, für die die Autorisierung abgerufen wurde
-- *errorCode*: Fehlercode, der mit dem Fehlerszenario verknüpft ist. Mögliche Werte:
-  - `AccessEnablerConstants.USER_NOT_AUTHORIZED_ERROR` - Der Benutzer konnte für die angegebene Ressource keine Autorisierung vornehmen.
+- *errorCode*: Fehlercode, der dem Fehlerszenario zugeordnet ist. Mögliche Werte:
+  - `AccessEnablerConstants.USER_NOT_AUTHORIZED_ERROR` - Der Benutzer konnte für die angegebene Ressource keine Autorisierung vornehmen
 - *errorDescription*: Zusätzliche Details zum Fehlerszenario. Wenn diese beschreibende Zeichenfolge aus irgendeinem Grund nicht verfügbar ist, sendet die Adobe Pass-Authentifizierung eine leere Zeichenfolge **(“„)**.
 
   Diese Zeichenfolge kann von einem MVPD verwendet werden, um benutzerdefinierte Fehlermeldungen oder verkaufsbezogene Meldungen zu übergeben. Wenn beispielsweise einem Abonnenten die Autorisierung für eine Ressource verweigert wird, kann der MVPD eine Nachricht senden, die wie folgt lautet: „Sie haben derzeit keinen Zugriff auf diesen Kanal in Ihrem Paket. Wenn Sie Ihr Paket aktualisieren möchten, klicken Sie hier.“ Die Nachricht wird von der Adobe Pass-Authentifizierung über diesen Callback an den Programmierer weitergeleitet, der die Möglichkeit hat, sie anzuzeigen oder zu ignorieren. Die Adobe Pass-Authentifizierung kann diesen Parameter auch verwenden, um eine Benachrichtigung über die Bedingung bereitzustellen, die zu einem Fehler geführt haben könnte. Beispiel: „Bei der Kommunikation mit dem Autorisierungsdienst des Anbieters ist ein Netzwerkfehler aufgetreten.“
@@ -513,7 +513,7 @@ Der Parameter `cache` gibt an, ob die zwischengespeicherte Antwort vor der Autor
 
 ### Abmelden {#logout}
 
-**Beschreibung:** Verwenden Sie diese Methode, um den Abmeldefluss zu initiieren. Die Abmeldung ist das Ergebnis einer Reihe von HTTP-Umleitungsvorgängen, da der Benutzer sowohl von den Adobe Pass-Authentifizierungsservern als auch von den MVPD-Servern abgemeldet werden muss. Daher kann dieser Fluss nicht mit einer einfachen HTTP-Anfrage abgeschlossen werden, die von der Access Enabler-Bibliothek ausgegeben wird. Die SDK verwendet benutzerdefinierte Chrome-Registerkarten, um die HTTP-Umleitungsvorgänge auszuführen. Dieser Fluss ist für Benutzende sichtbar und wird nach Abschluss geschlossen
+**Beschreibung:** Verwenden Sie diese Methode, um den Abmeldefluss zu starten. Die Abmeldung ist das Ergebnis einer Reihe von HTTP-Umleitungsvorgängen, da der Benutzer sowohl von den Adobe Pass-Authentifizierungsservern als auch von den MVPD-Servern abgemeldet werden muss. Daher kann dieser Fluss nicht mit einer einfachen HTTP-Anfrage abgeschlossen werden, die von der Access Enabler-Bibliothek ausgegeben wird. Die SDK verwendet benutzerdefinierte Chrome-Registerkarten, um die HTTP-Umleitungsvorgänge auszuführen. Dieser Fluss ist für Benutzende sichtbar und wird nach Abschluss geschlossen
 
 | API-Aufruf: Initiieren des Abmeldevorgangs |
 | --- |
@@ -521,12 +521,12 @@ Der Parameter `cache` gibt an, ob die zwischengespeicherte Antwort vor der Autor
 
 **Verfügbarkeit:** v1.0+
 
-**Parameter:** none
+**Parameter:** keine
 
 **Ausgelöste Callbacks:**
 
-- `navigateToUrl()` für SDK vor 3.0
-- `setAuthenticationStatus()` für SDK Version > 3.0
+- `navigateToUrl()` für SDK-Version vor 3.0
+- `setAuthenticationStatus()` für SDK-Version > 3.0
 
 
 [Zurück zur Android-API…](#api)
@@ -542,7 +542,7 @@ Der Parameter `cache` gibt an, ob die zwischengespeicherte Antwort vor der Autor
 
 **Verfügbarkeit:** v1.0+
 
-**Parameter:** none
+**Parameter:** keine
 
 **Ausgelöste Callbacks:** `selectedProvider()`
 
@@ -551,7 +551,7 @@ Der Parameter `cache` gibt an, ob die zwischengespeicherte Antwort vor der Autor
 
 ### <span id="selectedProvider"></span>selectedProvider
 
-**Beschreibung:** Callback, der durch den Access Enabler ausgelöst wird, der Informationen über die aktuell ausgewählte MVPD an die Anwendung liefert.
+**Beschreibung:** Vom Access Enabler ausgelöster Callback, der Informationen über die aktuell ausgewählte MVPD an die Anwendung liefert.
 
 | Callback: Informationen zur aktuell ausgewählten MVPD |
 | --- |
@@ -562,7 +562,7 @@ Der Parameter `cache` gibt an, ob die zwischengespeicherte Antwort vor der Autor
 
 **Parameter:**
 
-- *mvpd*: Objekt, das Informationen zum aktuell ausgewählten MVPD enthält
+- *mvpd*: Objekt, das Informationen über die aktuell ausgewählte MVPD enthält
 
 **Ausgelöst von:** `getSelectedProvider()`
 
@@ -586,26 +586,26 @@ Programmierern stehen zwei Arten von Metadaten zur Verfügung:
 
 **Parameter:**
 
-- *metadataKey*: Eine Datenstruktur, die eine Schlüssel- und eine args-Variable mit der folgenden Bedeutung einkapselt:
-  - Wenn key `METADATA_KEY_USER_META` ist und args ein SerializableNameValuePair-Objekt mit name = `METADATA_ARG_USER_META` und value = `[metadata_name]` enthält, wird die Abfrage für Benutzermetadaten durchgeführt. Die aktuelle Liste der verfügbaren Benutzer-Metadatentypen:
+- *metadataKey*: Eine Datenstruktur, die eine Schlüssel- und eine args-Variable kapselt, mit der folgenden Bedeutung:
+  - Wenn der Schlüssel `METADATA_KEY_USER_META` ist und args ein SerializableNameValuePair-Objekt mit dem Namen = `METADATA_ARG_USER_META` und dem Wert = `[metadata_name]` enthält, wird die Abfrage für Benutzermetadaten durchgeführt. Die aktuelle Liste der verfügbaren Benutzer-Metadatentypen:
     - `zip` - Postleitzahl
 
-    - `householdID` - Haushaltskennung. Wenn eine MVPD keine Unterkonten unterstützt, ist dies mit `userID` identisch.
+    - `householdID` - Haushaltskennung. Wenn ein MVPD keine Unterkonten unterstützt, ist dies identisch mit `userID`.
 
     - `maxRating` - Maximale Bewertung der Eltern für den Benutzer
 
-    - `userID` - Die Benutzerkennung. Wenn eine MVPD Unterkonten unterstützt und der/die Benutzende nicht das Hauptkonto ist, unterscheidet sich `userID` von `householdID`.
+    - `userID` - Die Benutzerkennung. Wenn eine MVPD Unterkonten unterstützt und der Benutzer nicht das Hauptkonto ist, unterscheidet sich `userID` von `householdID`.
 
-    - `channelID` : Eine Liste der Kanäle, die der Benutzer anzeigen darf
+    - `channelID` - Eine Liste der Kanäle, die der Benutzer anzeigen darf
   - Wenn der Schlüssel `METADATA_KEY_DEVICE_ID` ist, wird die Abfrage durchgeführt, um die aktuelle Geräte-ID abzurufen. Beachten Sie, dass diese Funktion standardmäßig deaktiviert ist und Programmierer sich an Adobe wenden sollten, um Informationen zu Aktivierung und Gebühren zu erhalten.
-  - Wenn key `METADATA_KEY_TTL_AUTHZ` ist und args ein SerializableNameValuePair-Objekt mit name = `METADATA_ARG_RESOURCE_ID` und value = `[resource_id]` enthält, wird die Abfrage ausgeführt, um die Ablaufzeit des Autorisierungstokens abzurufen, das der angegebenen Ressource zugeordnet ist.
+  - Wenn der Schlüssel `METADATA_KEY_TTL_AUTHZ` ist und args ein SerializableNameValuePair-Objekt mit dem Namen = `METADATA_ARG_RESOURCE_ID` und dem Wert = `[resource_id]` enthält, wird die Abfrage ausgeführt, um die Ablaufzeit des Autorisierungstokens abzurufen, das der angegebenen Ressource zugeordnet ist.
   - Wenn der Schlüssel `METADATA_KEY_TTL_AUTHN` ist, wird die Abfrage durchgeführt, um die Ablaufzeit des Authentifizierungstokens abzurufen.
 
 
 
 >[!NOTE]
 >
->Für SDK 3.4.0 sind die Konstanten : `METADATA_KEY_USER_META, METADATA_KEY_DEVICE_ID, METADATA_KEY_TTL_AUTHZ, METADATA_KEY_TTL_AUTHN` von com.adobe.adobepass.accessenabler.api.profile.UserProfileService verfügbar.
+>Für SDK 3.4.0 sind die Konstanten `METADATA_KEY_USER_META, METADATA_KEY_DEVICE_ID, METADATA_KEY_TTL_AUTHZ, METADATA_KEY_TTL_AUTHN` unter com.adobe.adobepass.accessenabler.api.profile.UserProfileService verfügbar.
 
 
 
@@ -621,7 +621,7 @@ Programmierern stehen zwei Arten von Metadaten zur Verfügung:
 
 ### setMetadataStatus {#setMetadaStatus}
 
-**Beschreibung:** Callback, der vom Access Enabler ausgelöst wird, der die über einen Aufruf von *getMetadata()* angeforderten Metadaten bereitstellt.
+**Beschreibung:** Callback, ausgelöst durch den Access Enabler, der die über einen *getMetadata()*-Aufruf angeforderten Metadaten bereitstellt.
 
 | Callback: Ergebnis der Anfrage zum Abrufen von Metadaten |
 | --- |
@@ -631,8 +631,8 @@ Programmierern stehen zwei Arten von Metadaten zur Verfügung:
 
 **Parameter:**
 
-- *key*: Das MetadataKey-Objekt, das den Schlüssel, für den der Metadatenwert angefordert wird, und die zugehörigen Parameter enthält (eine Referenzimplementierung finden Sie unter Demoanwendung ).
-- *result*: Ein zusammengesetztes Objekt, das die angeforderten Metadaten enthält. Das -Objekt hat die folgenden Felder:
+- *key*: Das MetadataKey-Objekt, das den Schlüssel enthält, für den der Metadatenwert angefordert wird, sowie die zugehörigen Parameter (eine Referenzimplementierung finden Sie unter Demoanwendung).
+- *Ergebnis*: Ein zusammengesetztes Objekt, das die angeforderten Metadaten enthält. Das -Objekt hat die folgenden Felder:
   - *simpleResult*: eine Zeichenfolge, die den Metadatenwert darstellt, als die Anfrage für die Authentifizierungs-TTL, Autorisierungs-TTL oder Geräte-ID gestellt wurde. Dieser Wert ist null, wenn die Anfrage für Benutzermetadaten durchgeführt wurde.
 
   - *userMetadataResult*: Ein Objekt, das die Java-Darstellung einer JSON-Benutzermetadaten-Payload enthält.\
@@ -651,7 +651,7 @@ wird wie folgt in Java übersetzt:
           Map("street" -> "Main Avenue", "buildings" -> List("150", "320")))
 ```
 
-**Die tatsächliche Struktur von Benutzermetadatenobjekten ähnelt der folgenden:**
+**Die tatsächliche Struktur der Benutzer-Metadatenobjekte ähnelt der folgenden:**
 
 ```json
           {
@@ -673,7 +673,7 @@ wird wie folgt in Java übersetzt:
 
 Dieser Wert ist null, wenn die Anfrage für einfache Metadaten (Authentifizierungs-TTL, Autorisierungs-TTL oder Geräte-ID) gestellt wurde.
 
-- *Encrypted*: Boolescher Wert, der angibt, ob die abgerufenen Metadaten verschlüsselt sind oder nicht. Dieser Parameter ist nur für Benutzermetadaten-Anfragen von Bedeutung. Er hat keine Bedeutung für statische Metadaten (z. B.: Authentifizierung, TTL), die immer unverschlüsselt empfangen werden. Wenn dieser Parameter auf „True“ gesetzt ist, liegt es am Programmierer, den unverschlüsselten Wert der Benutzermetadaten durch eine RSA-Entschlüsselung mit dem privaten Schlüssel für die Whitelist abzurufen (derselbe private Schlüssel, der für die Unterzeichnung der Anforderer-ID im [`setRequestor`](#setRequestor)-Aufruf verwendet wird).
+- *verschlüsselt*: Boolescher Wert, der angibt, ob die abgerufenen Metadaten verschlüsselt sind oder nicht. Dieser Parameter ist nur für Benutzermetadaten-Anfragen von Bedeutung. Er hat keine Bedeutung für statische Metadaten (z. B.: Authentifizierung, TTL), die immer unverschlüsselt empfangen werden. Wenn dieser Parameter auf „True“ gesetzt ist, liegt es am Programmierer, den unverschlüsselten Wert der Benutzermetadaten durch eine RSA-Entschlüsselung mit dem privaten Schlüssel für die Whitelist abzurufen (derselbe private Schlüssel, der für die Unterzeichnung der Anforderer-ID im [`setRequestor`](#setRequestor)-Aufruf verwendet wird).
 
 **Ausgelöst von:** [`getMetadata()`](#getMetadata)
 
@@ -698,7 +698,7 @@ Dieser Wert ist null, wenn die Anfrage für einfache Metadaten (Authentifizierun
 
 ## Tracking von Ereignissen {#tracking}
 
-Der Access Enabler-Trigger führt einen zusätzlichen Callback aus, der nicht unbedingt mit den Berechtigungsflüssen in Zusammenhang steht. Die Implementierung der Rückruffunktion zur Ereignisverfolgung mit dem Namen *sendTrackingData()* ist optional, ermöglicht es der Anwendung jedoch, bestimmte Ereignisse zu verfolgen und Statistiken wie die Anzahl erfolgreicher/fehlgeschlagener Authentifizierungs-/Autorisierungsversuche zu erstellen. Nachfolgend finden Sie die Spezifikation für den Callback *sendTrackingData()*:
+Der Access Enabler-Trigger führt einen zusätzlichen Callback aus, der nicht unbedingt mit den Berechtigungsflüssen in Zusammenhang steht. Die Implementierung der Rückruffunktion zur Ereignisverfolgung mit dem Namen *sendTrackingData()* ist optional, aber sie ermöglicht es der Anwendung, bestimmte Ereignisse zu verfolgen und Statistiken wie die Anzahl erfolgreicher/fehlgeschlagener Authentifizierungs-/Autorisierungsversuche zu erstellen. Nachfolgend finden Sie die Spezifikation für den *sendTrackingData()*-Callback:
 
 
 ### sendTrackingData {#sendTrackingData}
@@ -734,13 +734,13 @@ Der Access Enabler-Trigger führt einen zusätzlichen Callback aus, der nicht un
 
 **Parameter:**
 
-- *event*: das verfolgte Ereignis. Es gibt drei mögliche Typen von Tracking-Ereignissen:
-  - **authorizationDetection:** jedes Mal, wenn eine Autorisierungs-Token-Anfrage zurückgibt (Ereignistyp `EVENT_AUTHZ_DETECTION`)
-  - **authenticationDetection:** jedes Mal, wenn eine Authentifizierungsprüfung erfolgt (Ereignistyp ist `EVENT_AUTHN_DETECTION`)
-  - **mvpdSelection:** Wenn Benutzende eine MVPD im MVPD-Auswahlformular auswählen (Ereignistyp ist `EVENT_MVPD_SELECTION`)
-- *data*: Zusätzliche Daten, die mit dem gemeldeten Ereignis verknüpft sind. Diese Daten werden in Form einer Werteliste angezeigt.
+- *Ereignis*: Das verfolgte Ereignis. Es gibt drei mögliche Typen von Tracking-Ereignissen:
+  - **authorizationDetection:** bei jeder Rückgabe einer Autorisierungs-Token-Anfrage (Ereignistyp: `EVENT_AUTHZ_DETECTION`)
+  - **authenticationDetection:** bei jeder Authentifizierungsprüfung (Ereignistyp ist `EVENT_AUTHN_DETECTION`)
+  - **mvpdSelection:**, wenn der Benutzer im MVPD-Auswahlformular eine MVPD auswählt (Ereignistyp ist `EVENT_MVPD_SELECTION`)
+- *Daten*: Zusätzliche Daten, die mit dem gemeldeten Ereignis verknüpft sind. Diese Daten werden in Form einer Werteliste angezeigt.
 
-Im Folgenden finden Sie Anweisungen zur Interpretation der Werte in den *Daten*
+Im Folgenden finden Sie Anweisungen zum Interpretieren der Werte in den *-Daten*
 Array:
 
 - Für Ereignistyp *`EVENT_AUTHN_DETECTION`:*
@@ -749,12 +749,12 @@ Array:
   - **2** - GUID (MD5-Hash)
   - **3** - Token bereits im Cache (true/false)
   - **4** - Gerätetyp
-  - **5** - Access Enabler-Client-Typ
+  - **5** - Zugriffs-Enabler-Client-Typ
   - **6** - Betriebssystemtyp
 
 - Für Ereignistyp `EVENT_AUTHZ_DETECTION`
   - **0** - Ob die Token-Anfrage erfolgreich war (true/false) und ob sie erfolgreich war:
-  - **1** - MVPD ID
+  - **1** - MVPD-ID
   - **2** - GUID (MD5-Hash)
   - **3** - Token bereits im Cache (true/false)
   - **4** - Fehler
