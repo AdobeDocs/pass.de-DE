@@ -48,7 +48,7 @@ Informationen zum Fluss der Authentifizierungsberechtigungen mithilfe dieser API
 
 * [`setOptions:options:`](#setOptions) - Konfiguriert globale SDK-Optionen wie profile oder visitorID.
 
-* [`setRequestor:`](#setReqV3)[`requestorID`](#setReqV3),[`setRequestor:requestorID:serviceProviders:`](#setReqV3) - Legt die Identität des Programmierers fest.
+* [`setRequestor:`](#setReqV3) [`requestorID`](#setReqV3),[`setRequestor:requestorID:serviceProviders:`](#setReqV3) - Legt die Identität des Programmierers fest.
 
 * **[VERALTET]** [`setRequestor:signedRequestorId:`](#setReq),[`setRequestor:signedRequestorId:serviceProviders:`](#setReq) - Legt die Identität des Programmierers fest.
 
@@ -60,7 +60,7 @@ Informationen zum Fluss der Authentifizierungsberechtigungen mithilfe dieser API
 
 * [`getAuthentication`](#getAuthN), [`getAuthentication:withData:`](#getAuthN) - Startet den vollständigen Authentifizierungs-Workflow.
 
-* [`getAuthentication:filter`](#getAuthN_filter),[`getAuthentication:withData:`](#getAuthN)[andFilter](#getAuthN_filter) - Startet den vollständigen Authentifizierungs-Workflow.
+* [`getAuthentication:filter`](#getAuthN_filter),[`getAuthentication:withData:`](#getAuthN) [andFilter](#getAuthN_filter) - Startet den vollständigen Authentifizierungs-Workflow.
 
 * [`displayProviderDialog:`](#dispProvDialog) - Informiert Ihr Programm, die entsprechenden Benutzeroberflächenelemente zu instanziieren, damit die Benutzenden eine MVPD auswählen können.
 
@@ -717,7 +717,7 @@ Da der UIWebView/WKWebView` `Controller mehrere Weiterleitungen durchläuft, mus
 
 Ähnlich wie beim `navigateToUrl:`-Callback wird der `navigateToUrl:useSVC:` vom AccessEnabler ausgelöst, um die Anwendung aufzufordern, einen `SFSafariViewController`-Controller zu instanziieren und die im **`url`**-Parameter des Callbacks angegebene URL zu laden. Der Callback übergibt den Parameter **`url`**, der die URL des Authentifizierungsendpunkts oder die URL des Abmeldeendpunkts darstellt, und den Parameter **`useSVC`**, der angibt, dass die Anwendung einen `SFSafariViewController` verwenden muss.
 
-Da der `SFSafariViewController`-Controller mehrere Weiterleitungen durchläuft, muss Ihre Anwendung die Aktivität des Controllers überwachen und den Zeitpunkt erkennen, zu dem eine bestimmte benutzerdefinierte URL geladen wird, die von Ihrer `application's custom scheme` definiert wurde (z. B. ** **`adbe.u-XFXJeTSDuJiIQs0HVRAg://adobe.com`). Beachten Sie, dass diese spezifische benutzerdefinierte URL tatsächlich ungültig ist und nicht vom Controller geladen werden soll. Sie darf von Ihrer Anwendung nur als Signal interpretiert werden, dass der Authentifizierungs- oder Abmeldefluss abgeschlossen ist und dass es sicher ist, den Controller zu schließen. Wenn der Controller diese spezifische benutzerdefinierte URL lädt, muss Ihre Anwendung die `SFSafariViewController` schließen und die `handleExternalURL:url `API-Methode von AccessEnabler aufrufen.
+Da der `SFSafariViewController`-Controller mehrere Weiterleitungen durchläuft, muss Ihre Anwendung die Aktivität des Controllers überwachen und den Zeitpunkt erkennen, zu dem eine bestimmte benutzerdefinierte URL geladen wird, die von Ihrer `application's custom scheme` definiert wurde (z. B. **&#x200B; **`adbe.u-XFXJeTSDuJiIQs0HVRAg://adobe.com`). Beachten Sie, dass diese spezifische benutzerdefinierte URL tatsächlich ungültig ist und nicht vom Controller geladen werden soll. Sie darf von Ihrer Anwendung nur als Signal interpretiert werden, dass der Authentifizierungs- oder Abmeldefluss abgeschlossen ist und dass es sicher ist, den Controller zu schließen. Wenn der Controller diese spezifische benutzerdefinierte URL lädt, muss Ihre Anwendung die `SFSafariViewController` schließen und die `handleExternalURL:url `API-Methode von AccessEnabler aufrufen.
 
 **Hinweis:** Beachten Sie, dass im Falle des Authentifizierungsflusses der Benutzer die Schaltfläche „Zurück“ drücken kann, was dem Abbruch des Authentifizierungsflusses entspricht. In einem solchen Szenario muss die Anwendung die Methode [setSelectedProvider:](#setSelProv) aufrufen, die **`nil`** als Parameter übergibt und dem AccessEnabler die Möglichkeit gibt, seinen Authentifizierungszustand auf seinem Computer zurückzusetzen.
 
@@ -738,14 +738,14 @@ Da der `SFSafariViewController`-Controller mehrere Weiterleitungen durchläuft, 
 </tbody>
 </table>
 
-**Verfügbarkeit:**v 3.2+
+**Verfügbarkeit:**&#x200B;v 3.2+
 
 **Parameter**:
 
 * *URL:* Die URL, die auf die Anmeldeseite von MVPD verweist
 * *useSVC:* Ob die URL in SFSafariViewController geladen werden soll.
 
-**Ausgelöst von:**[ setOptions:](#setOptions) vor [setSelectedProvider:](#setSelProv)
+**Ausgelöst von:**&#x200B;[&#x200B; setOptions:](#setOptions) vor [setSelectedProvider:](#setSelProv)
 
 [Nach oben…](#apis)
 

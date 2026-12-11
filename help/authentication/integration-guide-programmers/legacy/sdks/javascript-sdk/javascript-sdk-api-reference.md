@@ -310,7 +310,7 @@ Beispiel:
 **Beschreibung:** Rufen Sie diese Funktion auf, wenn der Benutzer eine MVPD in der Benutzeroberfläche für die Anbieterauswahl ausgewählt hat, um die Anbieterauswahl an den Access Enabler zu senden, oder rufen Sie diese Funktion mit einem Null-Parameter auf, falls der Benutzer Ihre Benutzeroberfläche für die Anbieterauswahl verworfen hat, ohne einen Anbieter auszuwählen.
 
 **Callbacks
-ausgelöst:**[ setAuthenticationStatus()](#setauthenticationstatusisauthenticated-errorcode), [sendTrackingData()](#sendtrackingdatatrackingeventtype-trackingdata-sendtrackingdatatrackingeventtypetrackingdata)
+ausgelöst:**[&#x200B; setAuthenticationStatus()](#setauthenticationstatusisauthenticated-errorcode), [sendTrackingData()](#sendtrackingdatatrackingeventtype-trackingdata-sendtrackingdatatrackingeventtypetrackingdata)
 
 </br>
 
@@ -416,7 +416,7 @@ Sie müssen diese Callbacks implementieren, um die Antworten auf Ihre asynchrone
 
 **Beschreibung:** Implementieren Sie diesen Callback, wenn der Benutzer einen MVPD ausgewählt hat, für den ein iFrame erforderlich ist, in dem die Benutzeroberfläche für die Authentifizierungs-Anmeldeseite angezeigt werden soll.
 
-**Ausgelöst von:**[ setSelectedProvider()](#setselectedproviderproviderid-setselectedprovider)
+**Ausgelöst von:**&#x200B;[&#x200B; setSelectedProvider()](#setselectedproviderproviderid-setselectedprovider)
 
 </br> [Nach oben](#top)
 
